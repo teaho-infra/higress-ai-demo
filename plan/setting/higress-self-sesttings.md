@@ -2,6 +2,67 @@
 # higress notes
 
 
+
+## 组件配置速查
+
+
+1. 查插件
+~~~
+列出插件
+kubectl --context higress-dev -n higress-system get wasmplugins
+
+# 查看某个插件完整配置
+kubectl --context higress-dev -n higress-system \
+get wasmplugin <插件资源名> -o yaml
+
+
+重点关注：
+- spec.url：插件镜像地址。
+- spec.imagePullSecret：私有仓库拉取凭据名称。
+- spec.pluginConfig：插件配置。
+- spec.matchRules：路由等匹配范围和对应配置。
+- spec.defaultConfig、spec.defaultConfigDisable：默认配置及是否禁用，具体字段以实际资源为准。
+~~~
+
+2. 路由速查
+~~~
+# 路由概览：名称、域名、地址、端口
+kubectl --context higress-dev -n higress-system get ingress -o wide
+
+# 查看某条路由完整配置
+kubectl --context higress-dev -n higress-system \
+  get ingress <Ingress资源名> -o yaml
+
+#快速看域名和路径：
+kubectl --context higress-dev -n higress-system get ingress \
+-o custom-columns='NAME:.metadata.name,HOST:.spec.rules[*].host,PATH:.spec.rules[*].http.paths[*].path,TYPE:.spec.rules[*].http.paths[*].pathType'
+~~~
+
+3. 查McpBridge
+~~~
+kubectl --context higress-dev -n higress-system get mcpbridge default -o yaml
+~~~
+
+在 Higress 中，McpBridge 是“服务来源”的配置：它告诉控制面，一个供路由或插件使用的服务叫什么、实际地址在哪里、用什么协议和端口连接。这里的 McpBridge 不是大模型的 MCP 工具协议。
+
+比如，`llm-minimax.internal` 对应 `api.minimax.chat:443`（HTTPS 模型上游）。
+所以它不负责决定客户端的 URL 能否匹配路由；那是 Ingress 的工作。McpBridge 解决的是“路由选中目标后，目标服务在哪里”。本地源码里，Core 会监听 McpBridge 变更，并生成供后续下发使用的服务与路由配置，
+入口见 [ingress_config.go (line 1417)](/home/teaho/IdeaProjects/teaho-infra/higress/pkg/ingress/config/ingress_config.go:1417)。
+
+
+4. 查gateway端口
+~~~
+# 查svc
+kubectl --context higress-dev -n higress-system get svc higress-gateway
+
+# 本地直接端口映射容器内80端口
+kubectl --context higress-dev -n higress-system \
+  port-forward --address 127.0.0.1 \
+  svc/higress-gateway 18082:80
+
+~~~
+
+
 ## 下载转换插件
 
 oras backup \
@@ -183,6 +244,20 @@ grep -E 'Unable to create Wasm plugin|failed to load|Error adding/updating liste
 | 插件处理失败或主动拒绝 | `response_code_details` 出现 `via_wasm::...`，或插件日志出现解析、执行错误 | 根据插件名和错误定位；插件加载失败还要查 ECDS/Listener |
 | 上游返回错误 | `response_code_details=via_upstream`，有 `upstream_cluster` 和 `upstream_host` | 请求已发往上游，由上游返回状态码 |
 | 连接上游失败 | `UF`、`UT` 等标志，连接失败或超时详情 | 检查网络、TLS、端口、超时 |
+
+#### 日志字段与枚举的官方出处
+
+日志中的 `response_flags`、`response_code_details` 分别对应 Envoy 的 `%RESPONSE_FLAGS%`、`%RESPONSE_CODE_DETAILS%`。完整定义见 [Envoy 日志格式与响应标志](https://www.envoyproxy.io/docs/envoy/latest/configuration/advanced/substitution_formatter#command-operators) 和 [Envoy Response Code Details](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_conn_man/response_code_details)。
+
+| 示例 | 官方含义 |
+|---|---|
+| `response_flags=NR` | `NoRouteFound`：请求无匹配路由，**也可能是下游连接无匹配 filter chain**；结合 `response_code_details` 区分。 |
+| `response_flags=UF` / `UT` | 上游连接失败 / 上游请求超时。 |
+| `response_code_details=route_not_found` | HTTP 请求没有匹配的路由。 |
+| `response_code_details=filter_chain_not_found` | 下游连接没有匹配的 filter chain，尚未进入 HTTP 路由匹配。 |
+| `response_code_details=via_upstream` | 响应状态码由上游设置。 |
+
+`response_code_details` 还可能由插件等过滤器自定义；官方列表并非穷尽，详情值也不保证长期稳定。
 
 
 查日志
