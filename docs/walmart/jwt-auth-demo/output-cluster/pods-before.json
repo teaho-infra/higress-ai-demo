@@ -1,0 +1,2968 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/restartedAt": "2026-09-28T13:59:39+08:00"
+                },
+                "creationTimestamp": "2026-09-28T05:59:39Z",
+                "generateName": "codex-ai-mock-6dbbf7fb84-",
+                "labels": {
+                    "app": "codex-ai-mock",
+                    "pod-template-hash": "6dbbf7fb84"
+                },
+                "name": "codex-ai-mock-6dbbf7fb84-hd6ft",
+                "namespace": "higress-system",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "codex-ai-mock-6dbbf7fb84",
+                        "uid": "af1463e3-b26a-4588-846a-028d69aa2d6d"
+                    }
+                ],
+                "resourceVersion": "2172659",
+                "uid": "0db6c371-8099-44ec-ad1c-3ab744cabf4b"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "command": [
+                            "python",
+                            "/app/mock.py"
+                        ],
+                        "image": "python:3.12-alpine",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "mock",
+                        "ports": [
+                            {
+                                "containerPort": 8080,
+                                "name": "http",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/healthz",
+                                "port": "http",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/app",
+                                "name": "code"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-7rqng",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "higress-dev",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "codex-ai-mock"
+                        },
+                        "name": "code"
+                    },
+                    {
+                        "name": "kube-api-access-7rqng",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:01Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-09-28T05:59:39Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:02Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:02Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-09-28T05:59:39Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://7bd048dcfb298bb74483a79498c70fefa46f6ab2ec81225ad447096ab8e5ab74",
+                        "image": "python:3.12-alpine",
+                        "imageID": "docker://sha256:8614a50e05881ad79bcf2d4f82028b65a463c03d2d666d255a4332e3d2a0c0ba",
+                        "lastState": {
+                            "terminated": {
+                                "containerID": "docker://4a5c75d8d4915f050988a549a9fc7c94969a8369ab02934a6bcf9aab0bae8814",
+                                "exitCode": 255,
+                                "finishedAt": "2026-11-13T05:41:46Z",
+                                "reason": "Error",
+                                "startedAt": "2026-10-13T03:40:55Z"
+                            }
+                        },
+                        "name": "mock",
+                        "ready": true,
+                        "restartCount": 3,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-13T05:42:00Z"
+                            }
+                        }
+                    }
+                ],
+                "hostIP": "192.168.67.2",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.67.2"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.244.0.52",
+                "podIPs": [
+                    {
+                        "ip": "10.244.0.52"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "startTime": "2026-09-28T05:59:39Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/restartedAt": "2026-09-29T19:57:18+08:00"
+                },
+                "creationTimestamp": "2026-09-29T11:57:18Z",
+                "generateName": "codex-private-wasm-registry-78b4ff5dd9-",
+                "labels": {
+                    "app": "codex-private-wasm-registry",
+                    "pod-template-hash": "78b4ff5dd9"
+                },
+                "name": "codex-private-wasm-registry-78b4ff5dd9-rhx2j",
+                "namespace": "higress-system",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "codex-private-wasm-registry-78b4ff5dd9",
+                        "uid": "65c40b9b-9dd8-4280-814b-bf0b71a04b03"
+                    }
+                ],
+                "resourceVersion": "2172666",
+                "uid": "a361e4c7-f0e6-4fc0-adba-0caa6ac6df0b"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "REGISTRY_AUTH",
+                                "value": "htpasswd"
+                            },
+                            {
+                                "name": "REGISTRY_AUTH_HTPASSWD_REALM",
+                                "value": "Higress Wasm Private Registry"
+                            },
+                            {
+                                "name": "REGISTRY_AUTH_HTPASSWD_PATH",
+                                "value": "/auth/htpasswd"
+                            }
+                        ],
+                        "image": "registry:2.8.3",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "registry",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "http",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "http"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/lib/registry",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/auth",
+                                "name": "auth",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-6dtdl",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "higress-dev",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "data",
+                        "persistentVolumeClaim": {
+                            "claimName": "codex-private-wasm-registry-data"
+                        }
+                    },
+                    {
+                        "name": "auth",
+                        "secret": {
+                            "defaultMode": 420,
+                            "secretName": "codex-private-wasm-htpasswd"
+                        }
+                    },
+                    {
+                        "name": "kube-api-access-6dtdl",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:02Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-09-29T11:57:18Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:02Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:02Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-09-29T11:57:18Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://b48964fa86adb1e6092a5db27cf5ab2addb02f89d40d1f0a229f953446e9bb78",
+                        "image": "registry:2.8.3",
+                        "imageID": "docker://sha256:26b2eb03618e749084668eaff68cff8f81dda12d06ac641be7a6398b82a6f25b",
+                        "lastState": {
+                            "terminated": {
+                                "containerID": "docker://6c40df8b7a46cddb909ea58603dd874262484fe53085ef3fbd47846014105872",
+                                "exitCode": 2,
+                                "finishedAt": "2026-11-11T09:14:14Z",
+                                "reason": "Error",
+                                "startedAt": "2026-10-13T03:40:55Z"
+                            }
+                        },
+                        "name": "registry",
+                        "ready": true,
+                        "restartCount": 3,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-13T05:42:01Z"
+                            }
+                        }
+                    }
+                ],
+                "hostIP": "192.168.67.2",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.67.2"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.244.0.54",
+                "podIPs": [
+                    {
+                        "ip": "10.244.0.54"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "startTime": "2026-09-29T11:57:18Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-09-28T05:45:38Z",
+                "generateName": "codex-wasm-registry-644c7dcf87-",
+                "labels": {
+                    "app": "codex-wasm-registry",
+                    "pod-template-hash": "644c7dcf87"
+                },
+                "name": "codex-wasm-registry-644c7dcf87-zxlqh",
+                "namespace": "higress-system",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "codex-wasm-registry-644c7dcf87",
+                        "uid": "01aaf6bc-4f5a-4a9c-9cd3-6f6ff5e91a36"
+                    }
+                ],
+                "resourceVersion": "2172656",
+                "uid": "67d30eed-7443-452e-8657-8da3fbed54e2"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "image": "registry:2.8.3",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "registry",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "http",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/v2/",
+                                "port": "http",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/lib/registry",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-bnv5v",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "higress-dev",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "data",
+                        "persistentVolumeClaim": {
+                            "claimName": "codex-wasm-registry-data"
+                        }
+                    },
+                    {
+                        "name": "kube-api-access-bnv5v",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:02Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-09-28T05:45:38Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:02Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:02Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-09-28T05:45:38Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://ae8f032106fc7bb0e81448f556db8925f7d48c612782be0a1ecebdbeb3f7d826",
+                        "image": "registry:2.8.3",
+                        "imageID": "docker://sha256:26b2eb03618e749084668eaff68cff8f81dda12d06ac641be7a6398b82a6f25b",
+                        "lastState": {
+                            "terminated": {
+                                "containerID": "docker://25fcfc3d504d794d9d937c1f54d1ab26bb8bc1290b9acfc7fd68cd625923baf9",
+                                "exitCode": 2,
+                                "finishedAt": "2026-11-11T09:14:15Z",
+                                "reason": "Error",
+                                "startedAt": "2026-10-13T03:40:55Z"
+                            }
+                        },
+                        "name": "registry",
+                        "ready": true,
+                        "restartCount": 3,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-13T05:42:00Z"
+                            }
+                        }
+                    }
+                ],
+                "hostIP": "192.168.67.2",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.67.2"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.244.0.50",
+                "podIPs": [
+                    {
+                        "ip": "10.244.0.50"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "startTime": "2026-09-28T05:45:38Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-09-27T19:36:57Z",
+                "generateName": "codex-xds-echo-54ffb87f9-",
+                "labels": {
+                    "app": "codex-xds-echo",
+                    "pod-template-hash": "54ffb87f9"
+                },
+                "name": "codex-xds-echo-54ffb87f9-mrz8s",
+                "namespace": "higress-system",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "codex-xds-echo-54ffb87f9",
+                        "uid": "ff9925af-1def-4bf0-8c7e-ee13c7c2ba1e"
+                    }
+                ],
+                "resourceVersion": "2172552",
+                "uid": "bf43528e-98ab-4d0b-8e82-123b5b68a537"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "args": [
+                            "-listen=:5678",
+                            "-text=codex-xds-ok"
+                        ],
+                        "image": "hashicorp/http-echo:1.0.0",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "echo",
+                        "ports": [
+                            {
+                                "containerPort": 5678,
+                                "name": "http",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-tjzvf",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "higress-dev",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "kube-api-access-tjzvf",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:01Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-09-27T19:36:57Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:01Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:01Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-09-27T19:36:57Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://70de00aa1b9c124cea81c2bc1ef2a227d8198383479cee07d39b27538a8f6dae",
+                        "image": "hashicorp/http-echo:1.0.0",
+                        "imageID": "docker://sha256:04fa556e62bddac2a783622a3cccc35d6d5c599199eecf75b6b4f2bc76c8c825",
+                        "lastState": {
+                            "terminated": {
+                                "containerID": "docker://96d04d0e401528e0a4f07207f8f2291e285b3cb55191196c1a8486c52410ac4e",
+                                "exitCode": 2,
+                                "finishedAt": "2026-11-11T09:14:15Z",
+                                "reason": "Error",
+                                "startedAt": "2026-10-13T03:40:55Z"
+                            }
+                        },
+                        "name": "echo",
+                        "ready": true,
+                        "restartCount": 3,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-13T05:42:00Z"
+                            }
+                        }
+                    }
+                ],
+                "hostIP": "192.168.67.2",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.67.2"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.244.0.49",
+                "podIPs": [
+                    {
+                        "ip": "10.244.0.49"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "startTime": "2026-09-27T19:36:57Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-10-03T17:37:52Z",
+                "generateName": "higress-console-546c86457b-",
+                "labels": {
+                    "app.kubernetes.io/instance": "higress-console",
+                    "app.kubernetes.io/name": "higress-console",
+                    "pod-template-hash": "546c86457b"
+                },
+                "name": "higress-console-546c86457b-zxvtq",
+                "namespace": "higress-system",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "higress-console-546c86457b",
+                        "uid": "7061d311-5d07-41ab-9393-126c6664cb84"
+                    }
+                ],
+                "resourceVersion": "2172730",
+                "uid": "40e1ca45-b0d8-4f67-ae21-8e224133959a"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "HIGRESS_CONSOLE_NS",
+                                "value": "higress-system"
+                            },
+                            {
+                                "name": "HIGRESS_CONSOLE_SECRET_NAME",
+                                "value": "higress-console"
+                            },
+                            {
+                                "name": "HIGRESS_CONSOLE_CONFIG_MAP_NAME",
+                                "value": "higress-console"
+                            },
+                            {
+                                "name": "HIGRESS_CONSOLE_SERVICE_HOST",
+                                "value": "higress-console.higress-system.svc.cluster.local"
+                            },
+                            {
+                                "name": "HIGRESS_CONSOLE_SERVICE_PORT",
+                                "value": "8080"
+                            },
+                            {
+                                "name": "HIGRESS_CONSOLE_CONTROLLER_SERVICE_NAME",
+                                "value": "higress-controller"
+                            },
+                            {
+                                "name": "HIGRESS_CONSOLE_CONTROLLER_JWT_POLICY",
+                                "value": "third-party-jwt"
+                            },
+                            {
+                                "name": "CLUSTER_DOMAIN_SUFFIX",
+                                "value": "cluster.local"
+                            },
+                            {
+                                "name": "HIGRESS_CONSOLE_CONTROLLER_INGRESS_CLASS_NAME",
+                                "value": "higress"
+                            },
+                            {
+                                "name": "SPRINGDOC_API_DOCS_ENABLED",
+                                "value": "false"
+                            },
+                            {
+                                "name": "SPRINGDOC_SWAGGER_UI_ENABLED",
+                                "value": "false"
+                            },
+                            {
+                                "name": "HIGRESS_ADMIN_WASM_PLUGIN_IMAGE_REGISTRY",
+                                "value": "codex-private-wasm-registry.higress-system.svc.cluster.local:5000"
+                            },
+                            {
+                                "name": "HIGRESS_ADMIN_WASM_PLUGIN_IMAGE_NAMESPACE",
+                                "value": "plugins"
+                            },
+                            {
+                                "name": "HIGRESS_ADMIN_WASM_PLUGIN_IMAGE_PULL_SECRET",
+                                "value": "codex-private-wasm-pull"
+                            }
+                        ],
+                        "image": "higress-console/console:v2.2.4",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "higress-console",
+                        "ports": [
+                            {
+                                "containerPort": 8080,
+                                "name": "http",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/",
+                                "port": "http",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "512Mi"
+                            }
+                        },
+                        "securityContext": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/access-token",
+                                "name": "access-token"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-tfj95",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "higress-dev",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "higress-console",
+                "serviceAccountName": "higress-console",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "access-token",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "audience": "istio-ca",
+                                        "expirationSeconds": 3600,
+                                        "path": "token"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "kube-api-access-tfj95",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:02Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-03T17:37:52Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:15Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:15Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-03T17:37:52Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://ede709c9336aa1d4479aa0bbbf1f9067bd6a9ab7909555417b8b7997645c9326",
+                        "image": "higress-console/console:v2.2.4",
+                        "imageID": "docker://sha256:201e8e1be6215c6dfe7a5dde9930e20e566f1b338a64a4f62524cdc9ec9b720c",
+                        "lastState": {
+                            "terminated": {
+                                "containerID": "docker://d10f24d05205219392e26072552811959a76dae2cd35fffbd3843d1babcc768f",
+                                "exitCode": 143,
+                                "finishedAt": "2026-11-11T09:14:15Z",
+                                "reason": "Error",
+                                "startedAt": "2026-10-13T03:40:55Z"
+                            }
+                        },
+                        "name": "higress-console",
+                        "ready": true,
+                        "restartCount": 2,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-13T05:42:01Z"
+                            }
+                        }
+                    }
+                ],
+                "hostIP": "192.168.67.2",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.67.2"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.244.0.57",
+                "podIPs": [
+                    {
+                        "ip": "10.244.0.57"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-10-03T17:37:52Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-10-03T17:34:16Z",
+                "generateName": "higress-controller-5ff8c77b6d-",
+                "labels": {
+                    "app": "higress-controller",
+                    "higress": "higress-controller",
+                    "pod-template-hash": "5ff8c77b6d"
+                },
+                "name": "higress-controller-5ff8c77b6d-zz77w",
+                "namespace": "higress-system",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "higress-controller-5ff8c77b6d",
+                        "uid": "a50aa480-ac04-4feb-afcc-c02a4aec6e85"
+                    }
+                ],
+                "resourceVersion": "2172674",
+                "uid": "0f73f3e1-536d-4f74-b144-016eb877aa24"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "args": [
+                            "serve",
+                            "--gatewaySelectorKey=higress",
+                            "--gatewaySelectorValue=higress-system-higress-gateway",
+                            "--gatewayHttpPort=80",
+                            "--gatewayHttpsPort=443",
+                            "--ingressClass=higress",
+                            "--gatewayClass=higress",
+                            "--enableAutomaticHttps=true",
+                            "--automaticHttpsEmail="
+                        ],
+                        "env": [
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAMESPACE",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.namespace"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVICE_ACCOUNT",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "spec.serviceAccountName"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "DOMAIN_SUFFIX",
+                                "value": "cluster.local"
+                            },
+                            {
+                                "name": "GATEWAY_NAME",
+                                "value": "higress-gateway"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_GATEWAY_API",
+                                "value": "true"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_GATEWAY_API_DEPLOYMENT_CONTROLLER",
+                                "value": "false"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_ALPHA_GATEWAY_API",
+                                "value": "false"
+                            }
+                        ],
+                        "image": "registry.local/higress/higress:2.2.4",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "higress-core",
+                        "ports": [
+                            {
+                                "containerPort": 8888,
+                                "name": "http",
+                                "protocol": "TCP"
+                            },
+                            {
+                                "containerPort": 8889,
+                                "name": "http-solver",
+                                "protocol": "TCP"
+                            },
+                            {
+                                "containerPort": 15051,
+                                "name": "grpc",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/ready",
+                                "port": 8888,
+                                "scheme": "HTTP"
+                            },
+                            "initialDelaySeconds": 1,
+                            "periodSeconds": 3,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 5
+                        },
+                        "resources": {},
+                        "securityContext": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/log",
+                                "name": "log"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-cq68w",
+                                "readOnly": true
+                            }
+                        ]
+                    },
+                    {
+                        "args": [
+                            "discovery",
+                            "--monitoringAddr=:15014",
+                            "--log_output_level=default:info",
+                            "--domain",
+                            "cluster.local",
+                            "--keepaliveMaxServerConnectionAge",
+                            "30m"
+                        ],
+                        "env": [
+                            {
+                                "name": "ENABLE_PUSH_ALL_MCP_CLUSTERS",
+                                "value": "true"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_LDS_CACHE",
+                                "value": "false"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_QUIC_LISTENERS",
+                                "value": "true"
+                            },
+                            {
+                                "name": "VALIDATION_WEBHOOK_CONFIG_NAME"
+                            },
+                            {
+                                "name": "ISTIO_DUAL_STACK",
+                                "value": "false"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_HEADLESS_SERVICE_POD_LISTENERS",
+                                "value": "false"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_ALPN_FILTER",
+                                "value": "false"
+                            },
+                            {
+                                "name": "ENABLE_OPTIMIZED_CONFIG_REBUILD",
+                                "value": "false"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_K8S_SELECT_WORKLOAD_ENTRIES",
+                                "value": "false"
+                            },
+                            {
+                                "name": "HIGRESS_SYSTEM_NS",
+                                "value": "higress-system"
+                            },
+                            {
+                                "name": "DEFAULT_UPSTREAM_CONCURRENCY_THRESHOLD",
+                                "value": "10000"
+                            },
+                            {
+                                "name": "ISTIO_GPRC_MAXRECVMSGSIZE",
+                                "value": "104857600"
+                            },
+                            {
+                                "name": "ENBALE_SCOPED_RDS",
+                                "value": "true"
+                            },
+                            {
+                                "name": "ISTIO_DELTA_XDS",
+                                "value": "true"
+                            },
+                            {
+                                "name": "ON_DEMAND_RDS",
+                                "value": "false"
+                            },
+                            {
+                                "name": "HOST_RDS_MERGE_SUBSET",
+                                "value": "false"
+                            },
+                            {
+                                "name": "PILOT_FILTER_GATEWAY_CLUSTER_CONFIG",
+                                "value": "true"
+                            },
+                            {
+                                "name": "HIGRESS_CONTROLLER_SVC",
+                                "value": "127.0.0.1"
+                            },
+                            {
+                                "name": "HIGRESS_CONTROLLER_PORT",
+                                "value": "15051"
+                            },
+                            {
+                                "name": "REVISION",
+                                "value": "default"
+                            },
+                            {
+                                "name": "JWT_POLICY",
+                                "value": "third-party-jwt"
+                            },
+                            {
+                                "name": "PILOT_CERT_PROVIDER",
+                                "value": "istiod"
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAMESPACE",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.namespace"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVICE_ACCOUNT",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "spec.serviceAccountName"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "KUBECONFIG",
+                                "value": "/var/run/secrets/remote/config"
+                            },
+                            {
+                                "name": "PRIORITIZED_LEADER_ELECTION",
+                                "value": "false"
+                            },
+                            {
+                                "name": "INJECT_ENABLED",
+                                "value": "false"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_CROSS_CLUSTER_WORKLOAD_ENTRY",
+                                "value": "false"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_METADATA_EXCHANGE",
+                                "value": "false"
+                            },
+                            {
+                                "name": "PILOT_SCOPE_GATEWAY_TO_NAMESPACE",
+                                "value": "false"
+                            },
+                            {
+                                "name": "VALIDATION_ENABLED",
+                                "value": "false"
+                            },
+                            {
+                                "name": "PILOT_TRACE_SAMPLING",
+                                "value": "1"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_PROTOCOL_SNIFFING_FOR_OUTBOUND",
+                                "value": "true"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_PROTOCOL_SNIFFING_FOR_INBOUND",
+                                "value": "true"
+                            },
+                            {
+                                "name": "ISTIOD_ADDR",
+                                "value": "istiod.higress-system.svc:15012"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_ANALYSIS",
+                                "value": "false"
+                            },
+                            {
+                                "name": "CLUSTER_ID",
+                                "value": "Kubernetes"
+                            },
+                            {
+                                "name": "HIGRESS_ENABLE_ISTIO_API",
+                                "value": "true"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_GATEWAY_API",
+                                "value": "false"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_ALPHA_GATEWAY_API",
+                                "value": "false"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_GATEWAY_API_STATUS",
+                                "value": "false"
+                            },
+                            {
+                                "name": "PILOT_ENABLE_GATEWAY_API_DEPLOYMENT_CONTROLLER",
+                                "value": "false"
+                            },
+                            {
+                                "name": "CUSTOM_CA_CERT_NAME",
+                                "value": "higress-ca-root-cert"
+                            }
+                        ],
+                        "image": "registry.local/higress/pilot:2.2.4",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "discovery",
+                        "ports": [
+                            {
+                                "containerPort": 8080,
+                                "protocol": "TCP"
+                            },
+                            {
+                                "containerPort": 15010,
+                                "protocol": "TCP"
+                            },
+                            {
+                                "containerPort": 15017,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/ready",
+                                "port": 8080,
+                                "scheme": "HTTP"
+                            },
+                            "initialDelaySeconds": 1,
+                            "periodSeconds": 3,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 5
+                        },
+                        "resources": {},
+                        "securityContext": {
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true,
+                            "runAsGroup": 1337,
+                            "runAsNonRoot": true,
+                            "runAsUser": 1337
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/etc/istio/config",
+                                "name": "config"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/tokens",
+                                "name": "istio-token",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/istio-dns",
+                                "name": "local-certs"
+                            },
+                            {
+                                "mountPath": "/etc/cacerts",
+                                "name": "cacerts",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/remote",
+                                "name": "istio-kubeconfig",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-cq68w",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "higress-dev",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "higress-controller",
+                "serviceAccountName": "higress-controller",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "emptyDir": {},
+                        "name": "log"
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "higress-config"
+                        },
+                        "name": "config"
+                    },
+                    {
+                        "emptyDir": {
+                            "medium": "Memory"
+                        },
+                        "name": "local-certs"
+                    },
+                    {
+                        "name": "istio-token",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "audience": "istio-ca",
+                                        "expirationSeconds": 43200,
+                                        "path": "istio-token"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "name": "cacerts",
+                        "secret": {
+                            "defaultMode": 420,
+                            "optional": true,
+                            "secretName": "cacerts"
+                        }
+                    },
+                    {
+                        "name": "istio-kubeconfig",
+                        "secret": {
+                            "defaultMode": 420,
+                            "optional": true,
+                            "secretName": "istio-kubeconfig"
+                        }
+                    },
+                    {
+                        "name": "kube-api-access-cq68w",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:02Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-03T17:34:16Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:03Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:03Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-03T17:34:16Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://8176488ccb5cf2407f6dc4c9ef1c6e094341c923beeeabbb617a193873289cad",
+                        "image": "registry.local/higress/pilot:2.2.4",
+                        "imageID": "docker://sha256:88abc55a4bda9caaf2cfbbaab28369ca942d711273615ba67fa059865f451649",
+                        "lastState": {
+                            "terminated": {
+                                "containerID": "docker://0f7395320c017e63ec87a59292868577be143591d368ff23ea4e97f493ea7a7d",
+                                "exitCode": 255,
+                                "finishedAt": "2026-11-13T05:41:46Z",
+                                "reason": "Error",
+                                "startedAt": "2026-10-13T03:40:56Z"
+                            }
+                        },
+                        "name": "discovery",
+                        "ready": true,
+                        "restartCount": 2,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-13T05:42:01Z"
+                            }
+                        }
+                    },
+                    {
+                        "containerID": "docker://ee04b15c935030f8892b9e40152cc24d17880ba120f18d1807b4f80cdc49c68c",
+                        "image": "registry.local/higress/higress:2.2.4",
+                        "imageID": "docker://sha256:107c54a9cf0fc6e0109a567e26153d9c627893314e0f9a9d2d3760831e66ea3c",
+                        "lastState": {
+                            "terminated": {
+                                "containerID": "docker://f332506b153fd9e12ff5a766512fc0b92d04d53fddbda9f8bc338e73cf66b879",
+                                "exitCode": 0,
+                                "finishedAt": "2026-11-11T09:14:15Z",
+                                "reason": "Completed",
+                                "startedAt": "2026-10-13T03:40:55Z"
+                            }
+                        },
+                        "name": "higress-core",
+                        "ready": true,
+                        "restartCount": 2,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-13T05:42:01Z"
+                            }
+                        }
+                    }
+                ],
+                "hostIP": "192.168.67.2",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.67.2"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.244.0.56",
+                "podIPs": [
+                    {
+                        "ip": "10.244.0.56"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "startTime": "2026-10-03T17:34:16Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/restartedAt": "2026-09-29T21:55:20+08:00",
+                    "prometheus.io/path": "/stats/prometheus",
+                    "prometheus.io/port": "15020",
+                    "prometheus.io/scrape": "true",
+                    "sidecar.istio.io/inject": "false"
+                },
+                "creationTimestamp": "2026-10-03T17:35:09Z",
+                "generateName": "higress-gateway-b6555fb79-",
+                "labels": {
+                    "app": "higress-gateway",
+                    "higress": "higress-system-higress-gateway",
+                    "pod-template-hash": "b6555fb79",
+                    "sidecar.istio.io/inject": "false"
+                },
+                "name": "higress-gateway-b6555fb79-jqq5z",
+                "namespace": "higress-system",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "higress-gateway-b6555fb79",
+                        "uid": "c5a61938-db86-4faa-b8de-d2ebc37c1f4b"
+                    }
+                ],
+                "resourceVersion": "2172826",
+                "uid": "1193727f-5b84-480a-8acc-b72f91455f29"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "args": [
+                            "proxy",
+                            "router",
+                            "--domain",
+                            "$(POD_NAMESPACE).svc.cluster.local",
+                            "--proxyLogLevel=warning",
+                            "--proxyComponentLogLevel=misc:error",
+                            "--log_output_level=default:info",
+                            "--serviceCluster=higress-gateway"
+                        ],
+                        "env": [
+                            {
+                                "name": "NODE_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "spec.nodeName"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAMESPACE",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.namespace"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "INSTANCE_IP",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "status.podIP"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "HOST_IP",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "status.hostIP"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVICE_ACCOUNT",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "spec.serviceAccountName"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "PROXY_XDS_VIA_AGENT",
+                                "value": "true"
+                            },
+                            {
+                                "name": "ENABLE_INGRESS_GATEWAY_SDS",
+                                "value": "false"
+                            },
+                            {
+                                "name": "JWT_POLICY",
+                                "value": "third-party-jwt"
+                            },
+                            {
+                                "name": "ISTIO_META_HTTP10",
+                                "value": "1"
+                            },
+                            {
+                                "name": "ISTIO_META_CLUSTER_ID",
+                                "value": "Kubernetes"
+                            },
+                            {
+                                "name": "INSTANCE_NAME",
+                                "value": "higress-gateway"
+                            },
+                            {
+                                "name": "ISTIO_DELTA_XDS",
+                                "value": "true"
+                            },
+                            {
+                                "name": "WASM_INSECURE_REGISTRIES",
+                                "value": "codex-wasm-registry.higress-system.svc.cluster.local:5000,codex-private-wasm-registry.higress-system.svc.cluster.local:5000"
+                            }
+                        ],
+                        "image": "registry.local/higress/gateway:2.2.4",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "higress-gateway",
+                        "ports": [
+                            {
+                                "containerPort": 15020,
+                                "name": "istio-prom",
+                                "protocol": "TCP"
+                            },
+                            {
+                                "containerPort": 15090,
+                                "name": "http-envoy-prom",
+                                "protocol": "TCP"
+                            },
+                            {
+                                "containerPort": 80,
+                                "hostPort": 80,
+                                "name": "http",
+                                "protocol": "TCP"
+                            },
+                            {
+                                "containerPort": 443,
+                                "hostPort": 443,
+                                "name": "https",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 30,
+                            "httpGet": {
+                                "path": "/healthz/ready",
+                                "port": 15021,
+                                "scheme": "HTTP"
+                            },
+                            "initialDelaySeconds": 1,
+                            "periodSeconds": 2,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 3
+                        },
+                        "resources": {},
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "privileged": false,
+                            "readOnlyRootFilesystem": true,
+                            "runAsGroup": 1337,
+                            "runAsNonRoot": true,
+                            "runAsUser": 1337
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/workload-spiffe-uds",
+                                "name": "workload-socket"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/credential-uds",
+                                "name": "credential-socket"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/workload-spiffe-credentials",
+                                "name": "workload-certs"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/tokens",
+                                "name": "istio-token",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/etc/istio/config",
+                                "name": "config"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/istio",
+                                "name": "higress-ca-root-cert"
+                            },
+                            {
+                                "mountPath": "/var/lib/istio/data",
+                                "name": "istio-data"
+                            },
+                            {
+                                "mountPath": "/etc/istio/pod",
+                                "name": "podinfo"
+                            },
+                            {
+                                "mountPath": "/etc/istio/proxy",
+                                "name": "proxy-socket"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-8gwrl",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "higress-dev",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "sysctls": [
+                        {
+                            "name": "net.ipv4.ip_unprivileged_port_start",
+                            "value": "0"
+                        }
+                    ]
+                },
+                "serviceAccount": "higress-gateway",
+                "serviceAccountName": "higress-gateway",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "emptyDir": {},
+                        "name": "workload-socket"
+                    },
+                    {
+                        "emptyDir": {},
+                        "name": "credential-socket"
+                    },
+                    {
+                        "emptyDir": {},
+                        "name": "workload-certs"
+                    },
+                    {
+                        "name": "istio-token",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "audience": "istio-ca",
+                                        "expirationSeconds": 43200,
+                                        "path": "istio-token"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "higress-ca-root-cert"
+                        },
+                        "name": "higress-ca-root-cert"
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "higress-config"
+                        },
+                        "name": "config"
+                    },
+                    {
+                        "emptyDir": {},
+                        "name": "istio-data"
+                    },
+                    {
+                        "emptyDir": {},
+                        "name": "proxy-socket"
+                    },
+                    {
+                        "downwardAPI": {
+                            "defaultMode": 420,
+                            "items": [
+                                {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.labels"
+                                    },
+                                    "path": "labels"
+                                },
+                                {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.annotations"
+                                    },
+                                    "path": "annotations"
+                                },
+                                {
+                                    "path": "cpu-request",
+                                    "resourceFieldRef": {
+                                        "containerName": "higress-gateway",
+                                        "divisor": "1m",
+                                        "resource": "requests.cpu"
+                                    }
+                                },
+                                {
+                                    "path": "cpu-limit",
+                                    "resourceFieldRef": {
+                                        "containerName": "higress-gateway",
+                                        "divisor": "1m",
+                                        "resource": "limits.cpu"
+                                    }
+                                }
+                            ]
+                        },
+                        "name": "podinfo"
+                    },
+                    {
+                        "name": "kube-api-access-8gwrl",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:00Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-03T17:35:09Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:43:03Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:43:03Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-03T17:35:09Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://b973ae6aabde2e7718b45623bf29f85c35e0b51bbd437a731fac41733b25fb58",
+                        "image": "registry.local/higress/gateway:2.2.4",
+                        "imageID": "docker://sha256:2ceb461141a20686462a698bfc1b48e35f3c220cf671af4585a5806ddaabfe56",
+                        "lastState": {
+                            "terminated": {
+                                "containerID": "docker://18a82a0fe57f987ff1e7aa5c118caeef00a74af7bd09428e194186907462805d",
+                                "exitCode": 0,
+                                "finishedAt": "2026-11-11T09:14:16Z",
+                                "reason": "Completed",
+                                "startedAt": "2026-10-13T03:40:55Z"
+                            }
+                        },
+                        "name": "higress-gateway",
+                        "ready": true,
+                        "restartCount": 2,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-13T05:42:00Z"
+                            }
+                        }
+                    }
+                ],
+                "hostIP": "192.168.67.2",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.67.2"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.244.0.48",
+                "podIPs": [
+                    {
+                        "ip": "10.244.0.48"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "startTime": "2026-10-03T17:35:09Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-10-04T18:43:21Z",
+                "generateName": "leon-hello-backend-58b6bcf9d5-",
+                "labels": {
+                    "app": "leon-hello-backend",
+                    "pod-template-hash": "58b6bcf9d5"
+                },
+                "name": "leon-hello-backend-58b6bcf9d5-js5lw",
+                "namespace": "higress-system",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "leon-hello-backend-58b6bcf9d5",
+                        "uid": "0585b650-5399-42d5-9d1b-f0ef5628ab4e"
+                    }
+                ],
+                "resourceVersion": "2172664",
+                "uid": "8f8937b5-de52-411c-b3ec-71abf8c594f4"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "args": [
+                            "-listen=:5678",
+                            "-text=hello-from-backend"
+                        ],
+                        "image": "hashicorp/http-echo:1.0.0",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "echo",
+                        "ports": [
+                            {
+                                "containerPort": 5678,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/",
+                                "port": 5678,
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "memory": "64Mi"
+                            },
+                            "requests": {
+                                "cpu": "10m",
+                                "memory": "16Mi"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-hl8g5",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "higress-dev",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "kube-api-access-hl8g5",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:01Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-04T18:43:21Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:02Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:02Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-10-04T18:43:21Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://30d1f30aaf86d97d3aa6854d60232265f8ab10b24c000b0055bfa12d3df0672e",
+                        "image": "hashicorp/http-echo:1.0.0",
+                        "imageID": "docker://sha256:04fa556e62bddac2a783622a3cccc35d6d5c599199eecf75b6b4f2bc76c8c825",
+                        "lastState": {
+                            "terminated": {
+                                "containerID": "docker://3ca54519cd279e63627543ace2870d2c76327871105d7a44b175f38a42e3e8d5",
+                                "exitCode": 2,
+                                "finishedAt": "2026-11-11T09:14:14Z",
+                                "reason": "Error",
+                                "startedAt": "2026-10-13T03:40:54Z"
+                            }
+                        },
+                        "name": "echo",
+                        "ready": true,
+                        "restartCount": 2,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-13T05:42:00Z"
+                            }
+                        }
+                    }
+                ],
+                "hostIP": "192.168.67.2",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.67.2"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.244.0.53",
+                "podIPs": [
+                    {
+                        "ip": "10.244.0.53"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-10-04T18:43:21Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-11-08T17:04:25Z",
+                "generateName": "leon-route-backend-56d7bf8c86-",
+                "labels": {
+                    "app": "leon-route-backend",
+                    "pod-template-hash": "56d7bf8c86"
+                },
+                "name": "leon-route-backend-56d7bf8c86-9n67l",
+                "namespace": "higress-system",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "leon-route-backend-56d7bf8c86",
+                        "uid": "114b3da2-f070-4a6b-aba8-4e4cd0ac97fa"
+                    }
+                ],
+                "resourceVersion": "2172675",
+                "uid": "15efead9-2314-4f3f-832b-293bfc5d2fe0"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "command": [
+                            "python",
+                            "-u",
+                            "/app/app.py"
+                        ],
+                        "image": "python:3.12-alpine",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "backend",
+                        "ports": [
+                            {
+                                "containerPort": 8080,
+                                "name": "http",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/healthz",
+                                "port": 8080,
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "200m",
+                                "memory": "128Mi"
+                            },
+                            "requests": {
+                                "cpu": "20m",
+                                "memory": "32Mi"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/app",
+                                "name": "app",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-thwfs",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "higress-dev",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "leon-route-backend"
+                        },
+                        "name": "app"
+                    },
+                    {
+                        "name": "kube-api-access-thwfs",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:02Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-08T17:04:25Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:04Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-13T05:42:04Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-08T17:04:25Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://038fa03af0e23f5172c939cc8ff328aab078f936a0bd25a65c7b9ec12e321b77",
+                        "image": "python:3.12-alpine",
+                        "imageID": "docker://sha256:8614a50e05881ad79bcf2d4f82028b65a463c03d2d666d255a4332e3d2a0c0ba",
+                        "lastState": {
+                            "terminated": {
+                                "containerID": "docker://0db497150027b6da1bfb75cb74bd7f69bbaa27743f49c3d2f22c27f478b7e990",
+                                "exitCode": 255,
+                                "finishedAt": "2026-11-13T05:41:46Z",
+                                "reason": "Error",
+                                "startedAt": "2026-11-08T17:04:26Z"
+                            }
+                        },
+                        "name": "backend",
+                        "ready": true,
+                        "restartCount": 1,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-13T05:42:01Z"
+                            }
+                        }
+                    }
+                ],
+                "hostIP": "192.168.67.2",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.67.2"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.244.0.55",
+                "podIPs": [
+                    {
+                        "ip": "10.244.0.55"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-11-08T17:04:25Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-11-15T19:33:52Z",
+                "generateName": "walmart-jwt-demo-b7fb5f8-",
+                "labels": {
+                    "app": "walmart-jwt-demo",
+                    "pod-template-hash": "b7fb5f8"
+                },
+                "name": "walmart-jwt-demo-b7fb5f8-tzxtf",
+                "namespace": "higress-system",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "walmart-jwt-demo-b7fb5f8",
+                        "uid": "034d8fad-c8b3-4dd1-a272-cc2a82d52a52"
+                    }
+                ],
+                "resourceVersion": "2350942",
+                "uid": "672462c6-b235-4b83-a038-c136d17b5ca9"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "command": [
+                            "python3",
+                            "-u",
+                            "/demo/mock.py"
+                        ],
+                        "image": "python:3.12-alpine",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "mock",
+                        "ports": [
+                            {
+                                "containerPort": 8080,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 2,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": 8080
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/demo",
+                                "name": "mock",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-8rprn",
+                                "readOnly": true
+                            }
+                        ]
+                    },
+                    {
+                        "command": [
+                            "sh",
+                            "-c",
+                            "exec redis-server --save \"\" --appendonly no --requirepass \"$REDISCLI_AUTH\""
+                        ],
+                        "env": [
+                            {
+                                "name": "REDISCLI_AUTH",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "redis-password",
+                                        "name": "walmart-jwt-demo"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "higress-registry.cn-hangzhou.cr.aliyuncs.com/higress/redis-stack-server:7.4.0-v3",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "redis",
+                        "ports": [
+                            {
+                                "containerPort": 6379,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 2,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": 6379
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {},
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-8rprn",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "higress-dev",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "walmart-jwt-demo"
+                        },
+                        "name": "mock"
+                    },
+                    {
+                        "name": "kube-api-access-8rprn",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-15T19:33:53Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-15T19:33:52Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-15T19:33:54Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-15T19:33:54Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-15T19:33:52Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://0c95a6c2286dc948d911d71bc7be4246393d1298cc261bd6fabb8ef2f5622f23",
+                        "image": "python:3.12-alpine",
+                        "imageID": "docker://sha256:8614a50e05881ad79bcf2d4f82028b65a463c03d2d666d255a4332e3d2a0c0ba",
+                        "lastState": {},
+                        "name": "mock",
+                        "ready": true,
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-15T19:33:53Z"
+                            }
+                        }
+                    },
+                    {
+                        "containerID": "docker://13281b560154a0709171f9587cefac33e2aa2155efbbbbbc02edc4a87b1578d7",
+                        "image": "higress-registry.cn-hangzhou.cr.aliyuncs.com/higress/redis-stack-server:7.4.0-v3",
+                        "imageID": "docker://sha256:4861a0bfeb9cdc7d3bbe3987b8d521476fa4f2bc95604775c7176b65d86e606d",
+                        "lastState": {},
+                        "name": "redis",
+                        "ready": true,
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-15T19:33:53Z"
+                            }
+                        }
+                    }
+                ],
+                "hostIP": "192.168.67.2",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.67.2"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.244.0.60",
+                "podIPs": [
+                    {
+                        "ip": "10.244.0.60"
+                    }
+                ],
+                "qosClass": "BestEffort",
+                "startTime": "2026-11-15T19:33:52Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

@@ -1,0 +1,1538 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "disabled.higress.io/proxy-next-upstream": "error,timeout,non_idempotent",
+                    "disabled.higress.io/proxy-next-upstream-timeout": "120",
+                    "disabled.higress.io/proxy-next-upstream-tries": "3",
+                    "higress.io/comment": "PLEASE DO NOT EDIT DIRECTLY. This resource is managed by Higress.",
+                    "higress.io/destination": "llm-minimax.internal.dns:443",
+                    "higress.io/enable-proxy-next-upstream": "false",
+                    "higress.io/ignore-path-case": "true"
+                },
+                "creationTimestamp": "2026-10-02T18:52:50Z",
+                "generation": 1,
+                "labels": {
+                    "higress.io/domain_higress-gateway.qa.wal-mart.cn": "true",
+                    "higress.io/internal": "true",
+                    "higress.io/resource-definer": "higress"
+                },
+                "name": "ai-route-minimax-test.internal",
+                "namespace": "higress-system",
+                "resourceVersion": "186584",
+                "uid": "ecb579da-65a4-4e59-985e-a9e7e9d61186"
+            },
+            "spec": {
+                "ingressClassName": "higress",
+                "rules": [
+                    {
+                        "host": "higress-gateway.qa.wal-mart.cn",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "resource": {
+                                            "apiGroup": "networking.higress.io",
+                                            "kind": "McpBridge",
+                                            "name": "default"
+                                        }
+                                    },
+                                    "path": "/",
+                                    "pathType": "Prefix"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"Ingress\",\"metadata\":{\"annotations\":{},\"name\":\"codex-ai-proxy-demo\",\"namespace\":\"higress-system\"},\"spec\":{\"ingressClassName\":\"higress\",\"rules\":[{\"host\":\"ai.local\",\"http\":{\"paths\":[{\"backend\":{\"service\":{\"name\":\"codex-ai-mock\",\"port\":{\"number\":8080}}},\"path\":\"/v1/chat/completions\",\"pathType\":\"Exact\"}]}}]}}\n"
+                },
+                "creationTimestamp": "2026-09-28T05:55:19Z",
+                "generation": 1,
+                "name": "codex-ai-proxy-demo",
+                "namespace": "higress-system",
+                "resourceVersion": "20903",
+                "uid": "88a09fea-9556-423c-b411-63ae8a3c41b1"
+            },
+            "spec": {
+                "ingressClassName": "higress",
+                "rules": [
+                    {
+                        "host": "ai.local",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "service": {
+                                            "name": "codex-ai-mock",
+                                            "port": {
+                                                "number": 8080
+                                            }
+                                        }
+                                    },
+                                    "path": "/v1/chat/completions",
+                                    "pathType": "Exact"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"Ingress\",\"metadata\":{\"annotations\":{},\"name\":\"codex-key-auth-demo\",\"namespace\":\"higress-system\"},\"spec\":{\"ingressClassName\":\"higress\",\"rules\":[{\"host\":\"auth.local\",\"http\":{\"paths\":[{\"backend\":{\"service\":{\"name\":\"codex-xds-echo\",\"port\":{\"number\":5678}}},\"path\":\"/auth\",\"pathType\":\"Prefix\"}]}}]}}\n"
+                },
+                "creationTimestamp": "2026-09-28T05:55:19Z",
+                "generation": 1,
+                "name": "codex-key-auth-demo",
+                "namespace": "higress-system",
+                "resourceVersion": "20900",
+                "uid": "c3709fc0-7eb2-45ad-9640-ab73fcaee894"
+            },
+            "spec": {
+                "ingressClassName": "higress",
+                "rules": [
+                    {
+                        "host": "auth.local",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "service": {
+                                            "name": "codex-xds-echo",
+                                            "port": {
+                                                "number": 5678
+                                            }
+                                        }
+                                    },
+                                    "path": "/auth",
+                                    "pathType": "Prefix"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"Ingress\",\"metadata\":{\"annotations\":{},\"name\":\"codex-official-key-auth-demo\",\"namespace\":\"higress-system\"},\"spec\":{\"ingressClassName\":\"higress\",\"rules\":[{\"host\":\"official.local\",\"http\":{\"paths\":[{\"backend\":{\"service\":{\"name\":\"codex-xds-echo\",\"port\":{\"number\":5678}}},\"path\":\"/official\",\"pathType\":\"Prefix\"}]}}]}}\n"
+                },
+                "creationTimestamp": "2026-09-29T13:50:52Z",
+                "generation": 1,
+                "name": "codex-official-key-auth-demo",
+                "namespace": "higress-system",
+                "resourceVersion": "83329",
+                "uid": "be306a60-2d94-4730-a0e6-a30c89fbe828"
+            },
+            "spec": {
+                "ingressClassName": "higress",
+                "rules": [
+                    {
+                        "host": "official.local",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "service": {
+                                            "name": "codex-xds-echo",
+                                            "port": {
+                                                "number": 5678
+                                            }
+                                        }
+                                    },
+                                    "path": "/official",
+                                    "pathType": "Prefix"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"Ingress\",\"metadata\":{\"annotations\":{},\"name\":\"codex-private-key-auth-demo\",\"namespace\":\"higress-system\"},\"spec\":{\"ingressClassName\":\"higress\",\"rules\":[{\"host\":\"private.local\",\"http\":{\"paths\":[{\"backend\":{\"service\":{\"name\":\"codex-xds-echo\",\"port\":{\"number\":5678}}},\"path\":\"/private\",\"pathType\":\"Prefix\"}]}}]}}\n"
+                },
+                "creationTimestamp": "2026-09-29T11:58:17Z",
+                "generation": 1,
+                "name": "codex-private-key-auth-demo",
+                "namespace": "higress-system",
+                "resourceVersion": "78203",
+                "uid": "a4792520-9ade-4b44-a75d-3efb6de85917"
+            },
+            "spec": {
+                "ingressClassName": "higress",
+                "rules": [
+                    {
+                        "host": "private.local",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "service": {
+                                            "name": "codex-xds-echo",
+                                            "port": {
+                                                "number": 5678
+                                            }
+                                        }
+                                    },
+                                    "path": "/private",
+                                    "pathType": "Prefix"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"Ingress\",\"metadata\":{\"annotations\":{},\"name\":\"codex-xds-demo\",\"namespace\":\"higress-system\"},\"spec\":{\"ingressClassName\":\"higress\",\"rules\":[{\"host\":\"demo.local\",\"http\":{\"paths\":[{\"backend\":{\"service\":{\"name\":\"codex-xds-echo\",\"port\":{\"number\":5678}}},\"path\":\"/demo\",\"pathType\":\"Prefix\"}]}}]}}\n"
+                },
+                "creationTimestamp": "2026-09-27T19:36:57Z",
+                "generation": 3,
+                "name": "codex-xds-demo",
+                "namespace": "higress-system",
+                "resourceVersion": "2156",
+                "uid": "de5dbad7-d75c-4645-91b8-d3a58cf1bb34"
+            },
+            "spec": {
+                "ingressClassName": "higress",
+                "rules": [
+                    {
+                        "host": "demo.local",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "service": {
+                                            "name": "codex-xds-echo",
+                                            "port": {
+                                                "number": 5678
+                                            }
+                                        }
+                                    },
+                                    "path": "/demo",
+                                    "pathType": "Prefix"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "higress-console",
+                    "meta.helm.sh/release-namespace": "higress-system"
+                },
+                "creationTimestamp": "2026-09-27T19:38:05Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/instance": "higress-console",
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "app.kubernetes.io/name": "higress-console",
+                    "app.kubernetes.io/version": "2.1.0",
+                    "helm.sh/chart": "higress-console-2.1.0"
+                },
+                "name": "higress-console",
+                "namespace": "higress-system",
+                "resourceVersion": "1513",
+                "uid": "9faf14cc-c9aa-4a38-b3cd-1a78ab390ad9"
+            },
+            "spec": {
+                "ingressClassName": "higress",
+                "rules": [
+                    {
+                        "host": "console.higress.io",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "service": {
+                                            "name": "higress-console",
+                                            "port": {
+                                                "number": 8080
+                                            }
+                                        }
+                                    },
+                                    "path": "/",
+                                    "pathType": "Prefix"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"Ingress\",\"metadata\":{\"annotations\":{},\"name\":\"leon-hello-route\",\"namespace\":\"higress-system\"},\"spec\":{\"ingressClassName\":\"higress\",\"rules\":[{\"host\":\"wasm-demo.local\",\"http\":{\"paths\":[{\"backend\":{\"service\":{\"name\":\"leon-hello-backend\",\"port\":{\"number\":5678}}},\"path\":\"/\",\"pathType\":\"Prefix\"}]}}]}}\n"
+                },
+                "creationTimestamp": "2026-10-04T18:43:21Z",
+                "generation": 1,
+                "name": "leon-hello-route",
+                "namespace": "higress-system",
+                "resourceVersion": "371252",
+                "uid": "eefa5101-ea85-4a7a-b025-0927e897fe1f"
+            },
+            "spec": {
+                "ingressClassName": "higress",
+                "rules": [
+                    {
+                        "host": "wasm-demo.local",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "service": {
+                                            "name": "leon-hello-backend",
+                                            "port": {
+                                                "number": 5678
+                                            }
+                                        }
+                                    },
+                                    "path": "/",
+                                    "pathType": "Prefix"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "higress.io/request-header-control-remove": "x-user-jwt,x-api-key,authorization",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"Ingress\",\"metadata\":{\"annotations\":{\"higress.io/request-header-control-remove\":\"x-user-jwt,x-api-key,authorization\"},\"labels\":{\"app\":\"walmart-jwt-demo\"},\"name\":\"walmart-jwt-demo-both\",\"namespace\":\"higress-system\"},\"spec\":{\"ingressClassName\":\"higress\",\"rules\":[{\"host\":\"jwt-demo.local\",\"http\":{\"paths\":[{\"backend\":{\"service\":{\"name\":\"walmart-jwt-demo\",\"port\":{\"number\":8080}}},\"path\":\"/both/v1/chat/completions\",\"pathType\":\"Exact\"}]}}]}}\n"
+                },
+                "creationTimestamp": "2026-11-15T19:32:07Z",
+                "generation": 1,
+                "labels": {
+                    "app": "walmart-jwt-demo"
+                },
+                "name": "walmart-jwt-demo-both",
+                "namespace": "higress-system",
+                "resourceVersion": "2350774",
+                "uid": "c38dfcad-3d10-402a-a5d7-46547918b5b2"
+            },
+            "spec": {
+                "ingressClassName": "higress",
+                "rules": [
+                    {
+                        "host": "jwt-demo.local",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "service": {
+                                            "name": "walmart-jwt-demo",
+                                            "port": {
+                                                "number": 8080
+                                            }
+                                        }
+                                    },
+                                    "path": "/both/v1/chat/completions",
+                                    "pathType": "Exact"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "higress.io/request-header-control-remove": "x-user-jwt,x-api-key,authorization",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"Ingress\",\"metadata\":{\"annotations\":{\"higress.io/request-header-control-remove\":\"x-user-jwt,x-api-key,authorization\"},\"labels\":{\"app\":\"walmart-jwt-demo\"},\"name\":\"walmart-jwt-demo-jwt\",\"namespace\":\"higress-system\"},\"spec\":{\"ingressClassName\":\"higress\",\"rules\":[{\"host\":\"jwt-demo.local\",\"http\":{\"paths\":[{\"backend\":{\"service\":{\"name\":\"walmart-jwt-demo\",\"port\":{\"number\":8080}}},\"path\":\"/jwt/v1/chat/completions\",\"pathType\":\"Exact\"}]}}]}}\n"
+                },
+                "creationTimestamp": "2026-11-15T19:32:07Z",
+                "generation": 1,
+                "labels": {
+                    "app": "walmart-jwt-demo"
+                },
+                "name": "walmart-jwt-demo-jwt",
+                "namespace": "higress-system",
+                "resourceVersion": "2350763",
+                "uid": "47187720-6cf7-4094-b3c1-04adb93d5e3f"
+            },
+            "spec": {
+                "ingressClassName": "higress",
+                "rules": [
+                    {
+                        "host": "jwt-demo.local",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "service": {
+                                            "name": "walmart-jwt-demo",
+                                            "port": {
+                                                "number": 8080
+                                            }
+                                        }
+                                    },
+                                    "path": "/jwt/v1/chat/completions",
+                                    "pathType": "Exact"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "higress.io/request-header-control-remove": "x-user-jwt,x-api-key,authorization",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"Ingress\",\"metadata\":{\"annotations\":{\"higress.io/request-header-control-remove\":\"x-user-jwt,x-api-key,authorization\"},\"labels\":{\"app\":\"walmart-jwt-demo\"},\"name\":\"walmart-jwt-demo-key\",\"namespace\":\"higress-system\"},\"spec\":{\"ingressClassName\":\"higress\",\"rules\":[{\"host\":\"jwt-demo.local\",\"http\":{\"paths\":[{\"backend\":{\"service\":{\"name\":\"walmart-jwt-demo\",\"port\":{\"number\":8080}}},\"path\":\"/key/v1/chat/completions\",\"pathType\":\"Exact\"}]}}]}}\n"
+                },
+                "creationTimestamp": "2026-11-15T19:32:07Z",
+                "generation": 1,
+                "labels": {
+                    "app": "walmart-jwt-demo"
+                },
+                "name": "walmart-jwt-demo-key",
+                "namespace": "higress-system",
+                "resourceVersion": "2350770",
+                "uid": "37a4d3cc-888d-4b1a-92cd-e6680c81f73c"
+            },
+            "spec": {
+                "ingressClassName": "higress",
+                "rules": [
+                    {
+                        "host": "jwt-demo.local",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "service": {
+                                            "name": "walmart-jwt-demo",
+                                            "port": {
+                                                "number": 8080
+                                            }
+                                        }
+                                    },
+                                    "path": "/key/v1/chat/completions",
+                                    "pathType": "Exact"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "higress.io/request-header-control-remove": "x-user-jwt,x-api-key,authorization",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"Ingress\",\"metadata\":{\"annotations\":{\"higress.io/request-header-control-remove\":\"x-user-jwt,x-api-key,authorization\"},\"labels\":{\"app\":\"walmart-jwt-demo\"},\"name\":\"walmart-jwt-demo-public\",\"namespace\":\"higress-system\"},\"spec\":{\"ingressClassName\":\"higress\",\"rules\":[{\"host\":\"jwt-demo.local\",\"http\":{\"paths\":[{\"backend\":{\"service\":{\"name\":\"walmart-jwt-demo\",\"port\":{\"number\":8080}}},\"path\":\"/public/v1/chat/completions\",\"pathType\":\"Exact\"}]}}]}}\n"
+                },
+                "creationTimestamp": "2026-11-15T19:32:07Z",
+                "generation": 1,
+                "labels": {
+                    "app": "walmart-jwt-demo"
+                },
+                "name": "walmart-jwt-demo-public",
+                "namespace": "higress-system",
+                "resourceVersion": "2350778",
+                "uid": "046d9f4b-e49e-458a-8372-ccadedb78a97"
+            },
+            "spec": {
+                "ingressClassName": "higress",
+                "rules": [
+                    {
+                        "host": "jwt-demo.local",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "service": {
+                                            "name": "walmart-jwt-demo",
+                                            "port": {
+                                                "number": 8080
+                                            }
+                                        }
+                                    },
+                                    "path": "/public/v1/chat/completions",
+                                    "pathType": "Exact"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "metadata": {
+                "annotations": {
+                    "higress.io/request-header-control-remove": "x-user-jwt,x-api-key,authorization",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"Ingress\",\"metadata\":{\"annotations\":{\"higress.io/request-header-control-remove\":\"x-user-jwt,x-api-key,authorization\"},\"labels\":{\"app\":\"walmart-jwt-demo\"},\"name\":\"walmart-jwt-demo-quota\",\"namespace\":\"higress-system\"},\"spec\":{\"ingressClassName\":\"higress\",\"rules\":[{\"host\":\"jwt-demo.local\",\"http\":{\"paths\":[{\"backend\":{\"service\":{\"name\":\"walmart-jwt-demo\",\"port\":{\"number\":8080}}},\"path\":\"/quota/v1/chat/completions\",\"pathType\":\"Exact\"}]}}]}}\n"
+                },
+                "creationTimestamp": "2026-11-15T19:32:07Z",
+                "generation": 1,
+                "labels": {
+                    "app": "walmart-jwt-demo"
+                },
+                "name": "walmart-jwt-demo-quota",
+                "namespace": "higress-system",
+                "resourceVersion": "2350777",
+                "uid": "f8fe319c-f671-4e29-9710-a0fa7ee5953b"
+            },
+            "spec": {
+                "ingressClassName": "higress",
+                "rules": [
+                    {
+                        "host": "jwt-demo.local",
+                        "http": {
+                            "paths": [
+                                {
+                                    "backend": {
+                                        "service": {
+                                            "name": "walmart-jwt-demo",
+                                            "port": {
+                                                "number": 8080
+                                            }
+                                        }
+                                    },
+                                    "path": "/quota/v1/chat/completions",
+                                    "pathType": "Exact"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "higress.io/wasm-plugin-description": "Quickly build intelligent agent applications with zero code, support interaction with large models and external services, and tool calls.",
+                    "higress.io/wasm-plugin-icon": "https://img.alicdn.com/imgextra/i1/O1CN018iKKih1iVx287RltL_!!6000000004419-2-tps-42-42.png",
+                    "higress.io/wasm-plugin-title": "AI Agent"
+                },
+                "creationTimestamp": "2026-09-30T03:57:58Z",
+                "generation": 2,
+                "labels": {
+                    "higress.io/resource-definer": "higress",
+                    "higress.io/wasm-plugin-built-in": "true",
+                    "higress.io/wasm-plugin-category": "ai",
+                    "higress.io/wasm-plugin-name": "ai-agent",
+                    "higress.io/wasm-plugin-version": "2.0.1"
+                },
+                "name": "ai-agent-2.0.1",
+                "namespace": "higress-system",
+                "resourceVersion": "237402",
+                "uid": "6dd65b1f-3376-46c9-b305-fda2ff781023"
+            },
+            "spec": {
+                "defaultConfig": {
+                    "apis": [
+                        {
+                            "apiProvider": [
+                                "object Object"
+                            ]
+                        }
+                    ],
+                    "llm": {
+                        "apiKey": "xxxxxxxxxxxxxxxxxx",
+                        "domain": "dashscope.aliyuncs.com",
+                        "maxIterations": 2,
+                        "model": "qwen-max-0403",
+                        "path": "/compatible-mode/v1/chat/completions",
+                        "serviceName": "dashscope.dns",
+                        "servicePort": 443
+                    },
+                    "promptTemplate": {
+                        "language": "CH"
+                    }
+                },
+                "defaultConfigDisable": true,
+                "failStrategy": "FAIL_OPEN",
+                "imagePullPolicy": "UNSPECIFIED_POLICY",
+                "imagePullSecret": "codex-private-wasm-pull",
+                "matchRules": [],
+                "phase": "UNSPECIFIED_PHASE",
+                "priority": 200,
+                "url": "oci://codex-private-wasm-registry.higress-system.svc.cluster.local:5000/plugins/ai-agent:2.0.1"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "higress.io/comment": "PLEASE DO NOT EDIT DIRECTLY. This resource is managed by Higress.",
+                    "higress.io/wasm-plugin-description": "Provide unified OpenAI API compatible interface to call different AI service providers.",
+                    "higress.io/wasm-plugin-icon": "https://img.alicdn.com/imgextra/i1/O1CN018iKKih1iVx287RltL_!!6000000004419-2-tps-42-42.png",
+                    "higress.io/wasm-plugin-title": "AI Proxy"
+                },
+                "creationTimestamp": "2026-10-02T18:51:19Z",
+                "generation": 2,
+                "labels": {
+                    "higress.io/internal": "true",
+                    "higress.io/resource-definer": "higress",
+                    "higress.io/wasm-plugin-built-in": "true",
+                    "higress.io/wasm-plugin-category": "ai",
+                    "higress.io/wasm-plugin-name": "ai-proxy",
+                    "higress.io/wasm-plugin-version": "2.0.1"
+                },
+                "name": "ai-proxy.internal",
+                "namespace": "higress-system",
+                "resourceVersion": "186441",
+                "uid": "f2736231-d2f5-48c8-922a-5b0cc800e7bc"
+            },
+            "spec": {
+                "defaultConfig": {
+                    "providers": [
+                        {
+                            "apiTokens": [
+                                "sk-cp-QOhKwyHCLvMu_89wCCzub8ZqC2lt8rWkZ8rp5dDgdCrzSAIyaK4jVMPRw3jBxFPuc9Kj5_P7893H-QP46w-VO2JgNSg1wUssOfDhZZkoENwgo28ogooPFBU"
+                            ],
+                            "failover": {
+                                "enabled": false
+                            },
+                            "firstByteTimeout": 30000,
+                            "id": "minimax",
+                            "protocol": "original",
+                            "retryOnFailure": {
+                                "enabled": false
+                            },
+                            "type": "minimax"
+                        }
+                    ]
+                },
+                "defaultConfigDisable": false,
+                "failStrategy": "FAIL_OPEN",
+                "imagePullPolicy": "UNSPECIFIED_POLICY",
+                "imagePullSecret": "codex-private-wasm-pull",
+                "matchRules": [
+                    {
+                        "config": {
+                            "activeProviderId": "minimax"
+                        },
+                        "configDisable": false,
+                        "service": [
+                            "llm-minimax.internal.dns"
+                        ]
+                    }
+                ],
+                "phase": "UNSPECIFIED_PHASE",
+                "priority": 100,
+                "url": "oci://codex-private-wasm-registry.higress-system.svc.cluster.local:5000/plugins/ai-proxy:2.0.1"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "higress.io/wasm-plugin-description": "Provides statistics of token usage, including logs, monitoring, and alerts.",
+                    "higress.io/wasm-plugin-icon": "https://img.alicdn.com/imgextra/i1/O1CN018iKKih1iVx287RltL_!!6000000004419-2-tps-42-42.png",
+                    "higress.io/wasm-plugin-title": "AI Statistics"
+                },
+                "creationTimestamp": "2026-10-02T18:52:50Z",
+                "generation": 1,
+                "labels": {
+                    "higress.io/resource-definer": "higress",
+                    "higress.io/wasm-plugin-built-in": "true",
+                    "higress.io/wasm-plugin-category": "ai",
+                    "higress.io/wasm-plugin-name": "ai-statistics",
+                    "higress.io/wasm-plugin-version": "2.0.1"
+                },
+                "name": "ai-statistics-2.0.1",
+                "namespace": "higress-system",
+                "resourceVersion": "185953",
+                "uid": "dd57079f-a76e-4388-b608-23c3fa106837"
+            },
+            "spec": {
+                "defaultConfigDisable": true,
+                "failStrategy": "FAIL_OPEN",
+                "imagePullPolicy": "UNSPECIFIED_POLICY",
+                "imagePullSecret": "codex-private-wasm-pull",
+                "matchRules": [
+                    {
+                        "config": {
+                            "use_default_response_attributes": true
+                        },
+                        "configDisable": false,
+                        "ingress": [
+                            "ai-route-minimax-test.internal"
+                        ]
+                    }
+                ],
+                "phase": "UNSPECIFIED_PHASE",
+                "priority": 900,
+                "url": "oci://codex-private-wasm-registry.higress-system.svc.cluster.local:5000/plugins/ai-statistics:2.0.1"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"extensions.higress.io/v1alpha1\",\"kind\":\"WasmPlugin\",\"metadata\":{\"annotations\":{},\"name\":\"codex-ai-proxy\",\"namespace\":\"higress-system\"},\"spec\":{\"defaultConfigDisable\":true,\"matchRules\":[{\"config\":{\"provider\":{\"apiTokens\":[\"mock-upstream-token\"],\"modelMapping\":{\"demo-model\":\"mock-model\"},\"openaiCustomUrl\":\"http://codex-ai-mock.higress-system.svc.cluster.local/v1\",\"type\":\"openai\"}},\"domain\":[\"ai.local\"]}],\"phase\":\"UNSPECIFIED_PHASE\",\"priority\":100,\"url\":\"oci://codex-wasm-registry.higress-system.svc.cluster.local:5000/ai-proxy:2.2.4\"}}\n"
+                },
+                "creationTimestamp": "2026-09-28T05:55:19Z",
+                "generation": 2,
+                "name": "codex-ai-proxy",
+                "namespace": "higress-system",
+                "resourceVersion": "21152",
+                "uid": "0ed17f43-303d-484f-a10a-57ce261d95ad"
+            },
+            "spec": {
+                "defaultConfigDisable": true,
+                "matchRules": [
+                    {
+                        "config": {
+                            "provider": {
+                                "apiTokens": [
+                                    "mock-upstream-token"
+                                ],
+                                "modelMapping": {
+                                    "demo-model": "mock-model"
+                                },
+                                "openaiCustomUrl": "http://codex-ai-mock.higress-system.svc.cluster.local/v1",
+                                "type": "openai"
+                            }
+                        },
+                        "domain": [
+                            "ai.local"
+                        ]
+                    }
+                ],
+                "phase": "UNSPECIFIED_PHASE",
+                "priority": 100,
+                "url": "oci://codex-wasm-registry.higress-system.svc.cluster.local:5000/ai-proxy:2.2.4"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"extensions.higress.io/v1alpha1\",\"kind\":\"WasmPlugin\",\"metadata\":{\"annotations\":{},\"name\":\"codex-key-auth\",\"namespace\":\"higress-system\"},\"spec\":{\"defaultConfig\":{\"consumers\":[{\"credential\":\"codex-local-example-key\",\"name\":\"codex-demo\"}],\"global_auth\":false,\"in_header\":true,\"keys\":[\"x-api-key\"]},\"defaultConfigDisable\":false,\"matchRules\":[{\"config\":{\"allow\":[\"codex-demo\"]},\"domain\":[\"auth.local\",\"ai.local\"]}],\"phase\":\"AUTHN\",\"priority\":310,\"url\":\"oci://codex-wasm-registry.higress-system.svc.cluster.local:5000/key-auth:2.2.4\"}}\n"
+                },
+                "creationTimestamp": "2026-09-28T05:55:19Z",
+                "generation": 2,
+                "name": "codex-key-auth",
+                "namespace": "higress-system",
+                "resourceVersion": "21151",
+                "uid": "68ad1e88-d7e7-4d63-88b3-4a3d4458a9a0"
+            },
+            "spec": {
+                "defaultConfig": {
+                    "consumers": [
+                        {
+                            "credential": "codex-local-example-key",
+                            "name": "codex-demo"
+                        }
+                    ],
+                    "global_auth": false,
+                    "in_header": true,
+                    "keys": [
+                        "x-api-key"
+                    ]
+                },
+                "defaultConfigDisable": false,
+                "matchRules": [
+                    {
+                        "config": {
+                            "allow": [
+                                "codex-demo"
+                            ]
+                        },
+                        "domain": [
+                            "auth.local",
+                            "ai.local"
+                        ]
+                    }
+                ],
+                "phase": "AUTHN",
+                "priority": 310,
+                "url": "oci://codex-wasm-registry.higress-system.svc.cluster.local:5000/key-auth:2.2.4"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"extensions.higress.io/v1alpha1\",\"kind\":\"WasmPlugin\",\"metadata\":{\"annotations\":{},\"name\":\"codex-official-key-auth\",\"namespace\":\"higress-system\"},\"spec\":{\"defaultConfig\":{\"consumers\":[{\"credential\":\"codex-official-example-key\",\"name\":\"codex-official-demo\"}],\"global_auth\":false,\"in_header\":true,\"keys\":[\"x-api-key\"]},\"defaultConfigDisable\":false,\"imagePullSecret\":\"codex-private-wasm-pull\",\"matchRules\":[{\"config\":{\"allow\":[\"codex-official-demo\"]},\"domain\":[\"official.local\"]}],\"phase\":\"AUTHN\",\"priority\":310,\"url\":\"oci://codex-private-wasm-registry.higress-system.svc.cluster.local:5000/plugins/key-auth:2.0.0\"}}\n"
+                },
+                "creationTimestamp": "2026-09-29T13:50:52Z",
+                "generation": 1,
+                "name": "codex-official-key-auth",
+                "namespace": "higress-system",
+                "resourceVersion": "83330",
+                "uid": "c12b9088-7cc4-4e52-91e1-180f11446215"
+            },
+            "spec": {
+                "defaultConfig": {
+                    "consumers": [
+                        {
+                            "credential": "codex-official-example-key",
+                            "name": "codex-official-demo"
+                        }
+                    ],
+                    "global_auth": false,
+                    "in_header": true,
+                    "keys": [
+                        "x-api-key"
+                    ]
+                },
+                "defaultConfigDisable": false,
+                "imagePullSecret": "codex-private-wasm-pull",
+                "matchRules": [
+                    {
+                        "config": {
+                            "allow": [
+                                "codex-official-demo"
+                            ]
+                        },
+                        "domain": [
+                            "official.local"
+                        ]
+                    }
+                ],
+                "phase": "AUTHN",
+                "priority": 310,
+                "url": "oci://codex-private-wasm-registry.higress-system.svc.cluster.local:5000/plugins/key-auth:2.0.0"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"extensions.higress.io/v1alpha1\",\"kind\":\"WasmPlugin\",\"metadata\":{\"annotations\":{},\"name\":\"codex-private-key-auth\",\"namespace\":\"higress-system\"},\"spec\":{\"defaultConfig\":{\"consumers\":[{\"credential\":\"codex-private-example-key\",\"name\":\"codex-private-demo\"}],\"global_auth\":false,\"in_header\":true,\"keys\":[\"x-api-key\"]},\"defaultConfigDisable\":false,\"imagePullSecret\":\"codex-private-wasm-pull\",\"matchRules\":[{\"config\":{\"allow\":[\"codex-private-demo\"]},\"domain\":[\"private.local\"]}],\"phase\":\"AUTHN\",\"priority\":310,\"url\":\"oci://codex-private-wasm-registry.higress-system.svc.cluster.local:5000/key-auth:2.2.4\"}}\n"
+                },
+                "creationTimestamp": "2026-09-29T11:58:17Z",
+                "generation": 1,
+                "name": "codex-private-key-auth",
+                "namespace": "higress-system",
+                "resourceVersion": "78204",
+                "uid": "587bdb22-3149-4a31-a322-e6f07a274bc5"
+            },
+            "spec": {
+                "defaultConfig": {
+                    "consumers": [
+                        {
+                            "credential": "codex-private-example-key",
+                            "name": "codex-private-demo"
+                        }
+                    ],
+                    "global_auth": false,
+                    "in_header": true,
+                    "keys": [
+                        "x-api-key"
+                    ]
+                },
+                "defaultConfigDisable": false,
+                "imagePullSecret": "codex-private-wasm-pull",
+                "matchRules": [
+                    {
+                        "config": {
+                            "allow": [
+                                "codex-private-demo"
+                            ]
+                        },
+                        "domain": [
+                            "private.local"
+                        ]
+                    }
+                ],
+                "phase": "AUTHN",
+                "priority": 310,
+                "url": "oci://codex-private-wasm-registry.higress-system.svc.cluster.local:5000/key-auth:2.2.4"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"extensions.higress.io/v1alpha1\",\"kind\":\"WasmPlugin\",\"metadata\":{\"annotations\":{},\"name\":\"codex-request-block\",\"namespace\":\"higress-system\"},\"spec\":{\"defaultConfig\":{\"block_urls\":[\"/demo/blocked\"],\"blocked_code\":403,\"blocked_message\":\"codex-wasm-blocked\"},\"phase\":\"AUTHN\",\"priority\":310,\"url\":\"oci://codex-wasm-registry.higress-system.svc.cluster.local:5000/request-block:2.2.4\"}}\n"
+                },
+                "creationTimestamp": "2026-09-27T19:38:14Z",
+                "generation": 2,
+                "name": "codex-request-block",
+                "namespace": "higress-system",
+                "resourceVersion": "20248",
+                "uid": "8b57200c-05e1-43a8-bd70-c0b870b8bef4"
+            },
+            "spec": {
+                "defaultConfig": {
+                    "block_urls": [
+                        "/demo/blocked"
+                    ],
+                    "blocked_code": 403,
+                    "blocked_message": "codex-wasm-blocked"
+                },
+                "phase": "AUTHN",
+                "priority": 310,
+                "url": "oci://codex-wasm-registry.higress-system.svc.cluster.local:5000/request-block:2.2.4"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "higress.io/comment": "PLEASE DO NOT EDIT DIRECTLY. This resource is managed by Higress.",
+                    "higress.io/wasm-plugin-description": "Authentication based on API Key.",
+                    "higress.io/wasm-plugin-icon": "https://img.alicdn.com/imgextra/i4/O1CN01BPFGlT1pGZ2VDLgaH_!!6000000005333-2-tps-42-42.png",
+                    "higress.io/wasm-plugin-title": "Key Auth"
+                },
+                "creationTimestamp": "2026-10-02T18:52:50Z",
+                "generation": 1,
+                "labels": {
+                    "higress.io/internal": "true",
+                    "higress.io/resource-definer": "higress",
+                    "higress.io/wasm-plugin-built-in": "true",
+                    "higress.io/wasm-plugin-category": "auth",
+                    "higress.io/wasm-plugin-name": "key-auth",
+                    "higress.io/wasm-plugin-version": "2.0.0"
+                },
+                "name": "key-auth.internal",
+                "namespace": "higress-system",
+                "resourceVersion": "185951",
+                "uid": "559bbe72-981f-4cb6-a8f4-55840663cdc5"
+            },
+            "spec": {
+                "defaultConfigDisable": true,
+                "failStrategy": "FAIL_OPEN",
+                "imagePullPolicy": "UNSPECIFIED_POLICY",
+                "imagePullSecret": "codex-private-wasm-pull",
+                "matchRules": [
+                    {
+                        "config": {
+                            "allow": []
+                        },
+                        "configDisable": true,
+                        "ingress": [
+                            "ai-route-minimax-test.internal"
+                        ]
+                    }
+                ],
+                "phase": "AUTHN",
+                "priority": 310,
+                "url": "oci://codex-private-wasm-registry.higress-system.svc.cluster.local:5000/plugins/key-auth:2.0.0"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "higress.io/wasm-plugin-description": "Leon Hello",
+                    "higress.io/wasm-plugin-title": "leon-hello"
+                },
+                "creationTimestamp": "2026-10-04T18:46:21Z",
+                "generation": 6,
+                "labels": {
+                    "higress.io/resource-definer": "higress",
+                    "higress.io/wasm-plugin-built-in": "false",
+                    "higress.io/wasm-plugin-category": "custom",
+                    "higress.io/wasm-plugin-name": "leon-hello",
+                    "higress.io/wasm-plugin-version": "1.0.0"
+                },
+                "name": "leon-hello-1.0.0",
+                "namespace": "higress-system",
+                "resourceVersion": "371703",
+                "uid": "871c371d-d679-4fc4-994e-e4828d87a463"
+            },
+            "spec": {
+                "defaultConfig": {
+                    "allowed_host": "wasm-demo.local",
+                    "blocked": true,
+                    "message": "Hello from Console!"
+                },
+                "defaultConfigDisable": false,
+                "failStrategy": "FAIL_OPEN",
+                "imagePullPolicy": "UNSPECIFIED_POLICY",
+                "imagePullSecret": "codex-private-wasm-pull",
+                "matchRules": [],
+                "phase": "UNSPECIFIED_PHASE",
+                "priority": 100,
+                "url": "oci://codex-private-wasm-registry.higress-system.svc.cluster.local:5000/plugins/leon-hello:0.1.0"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "higress.io/comment": "PLEASE DO NOT EDIT DIRECTLY. This resource is managed by Higress.",
+                    "higress.io/wasm-plugin-description": "Implements the functionality of rule-based model value mapping in the LLM protocol.",
+                    "higress.io/wasm-plugin-icon": "https://img.alicdn.com/imgextra/i1/O1CN018iKKih1iVx287RltL_!!6000000004419-2-tps-42-42.png",
+                    "higress.io/wasm-plugin-title": "AI Model Mapper"
+                },
+                "creationTimestamp": "2026-10-02T19:04:29Z",
+                "generation": 2,
+                "labels": {
+                    "higress.io/internal": "true",
+                    "higress.io/resource-definer": "higress",
+                    "higress.io/wasm-plugin-built-in": "true",
+                    "higress.io/wasm-plugin-category": "ai",
+                    "higress.io/wasm-plugin-name": "model-mapper",
+                    "higress.io/wasm-plugin-version": "2.0.1"
+                },
+                "name": "model-mapper.internal",
+                "namespace": "higress-system",
+                "resourceVersion": "237537",
+                "uid": "55c0247b-6fba-4bfc-a133-ba660efd89bd"
+            },
+            "spec": {
+                "defaultConfigDisable": true,
+                "failStrategy": "FAIL_OPEN",
+                "imagePullPolicy": "UNSPECIFIED_POLICY",
+                "imagePullSecret": "codex-private-wasm-pull",
+                "matchRules": [],
+                "phase": "AUTHN",
+                "priority": 800,
+                "url": "oci://codex-private-wasm-registry.higress-system.svc.cluster.local:5000/plugins/model-mapper:2.0.1"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"extensions.higress.io/v1alpha1\",\"kind\":\"WasmPlugin\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"walmart-jwt-demo\",\"higress.io/wasm-plugin-name\":\"ai-quota\",\"higress.io/wasm-plugin-version\":\"2.0.3\"},\"name\":\"walmart-jwt-demo-ai-quota\",\"namespace\":\"higress-system\"},\"spec\":{\"defaultConfig\":{},\"defaultConfigDisable\":true,\"failStrategy\":\"FAIL_CLOSE\",\"matchRules\":[{\"config\":{\"admin_consumer\":\"quota-admin\",\"admin_path\":\"/quota\",\"redis\":{\"password\":\"zhHoMXwYu8r3IpWQ5_wEzEFZ3lKF4i0V6-qcKlG2hC4\",\"service_name\":\"walmart-jwt-demo.higress-system.svc.cluster.local\",\"service_port\":6379},\"redis_key_prefix\":\"walmart-jwt-demo:quota:\"},\"configDisable\":false,\"ingress\":[\"walmart-jwt-demo-quota\"]}],\"phase\":\"UNSPECIFIED_PHASE\",\"priority\":750,\"url\":\"oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/ai-quota@sha256:2684810410de2803200f21d4971fe30161a7c0060c39ccab3906f6bcd4b8a509\"}}\n"
+                },
+                "creationTimestamp": "2026-11-15T19:32:08Z",
+                "generation": 2,
+                "labels": {
+                    "app": "walmart-jwt-demo",
+                    "higress.io/wasm-plugin-name": "ai-quota",
+                    "higress.io/wasm-plugin-version": "2.0.3"
+                },
+                "name": "walmart-jwt-demo-ai-quota",
+                "namespace": "higress-system",
+                "resourceVersion": "2350930",
+                "uid": "213d5138-7e19-42d0-972c-cc5a9b993971"
+            },
+            "spec": {
+                "defaultConfig": {},
+                "defaultConfigDisable": true,
+                "failStrategy": "FAIL_CLOSE",
+                "matchRules": [
+                    {
+                        "config": {
+                            "admin_consumer": "quota-admin",
+                            "admin_path": "/quota",
+                            "redis": {
+                                "password": "zhHoMXwYu8r3IpWQ5_wEzEFZ3lKF4i0V6-qcKlG2hC4",
+                                "service_name": "walmart-jwt-demo.higress-system.svc.cluster.local",
+                                "service_port": 6379
+                            },
+                            "redis_key_prefix": "walmart-jwt-demo:quota:"
+                        },
+                        "configDisable": false,
+                        "ingress": [
+                            "walmart-jwt-demo-quota"
+                        ]
+                    }
+                ],
+                "phase": "UNSPECIFIED_PHASE",
+                "priority": 750,
+                "url": "oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/ai-quota@sha256:2684810410de2803200f21d4971fe30161a7c0060c39ccab3906f6bcd4b8a509"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"extensions.higress.io/v1alpha1\",\"kind\":\"WasmPlugin\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"walmart-jwt-demo\",\"higress.io/wasm-plugin-name\":\"ai-statistics\",\"higress.io/wasm-plugin-version\":\"2.0.3\"},\"name\":\"walmart-jwt-demo-ai-statistics\",\"namespace\":\"higress-system\"},\"spec\":{\"defaultConfig\":{},\"defaultConfigDisable\":true,\"failStrategy\":\"FAIL_CLOSE\",\"matchRules\":[{\"config\":{\"attributes\":[{\"apply_to_log\":true,\"key\":\"user_id\",\"value\":\"x-mse-consumer\",\"value_source\":\"request_header\"}]},\"configDisable\":false,\"ingress\":[\"walmart-jwt-demo-jwt\",\"walmart-jwt-demo-both\",\"walmart-jwt-demo-quota\",\"walmart-jwt-demo-key\"]}],\"phase\":\"UNSPECIFIED_PHASE\",\"priority\":900,\"url\":\"oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/ai-statistics@sha256:c8c16f5295e14509710af9ea962ac7ebefe3b7f995bd6fd33885bbe2761c1d56\"}}\n"
+                },
+                "creationTimestamp": "2026-11-15T19:32:08Z",
+                "generation": 1,
+                "labels": {
+                    "app": "walmart-jwt-demo",
+                    "higress.io/wasm-plugin-name": "ai-statistics",
+                    "higress.io/wasm-plugin-version": "2.0.3"
+                },
+                "name": "walmart-jwt-demo-ai-statistics",
+                "namespace": "higress-system",
+                "resourceVersion": "2350783",
+                "uid": "9fe2015c-5048-4e01-98b8-aade6f68d76c"
+            },
+            "spec": {
+                "defaultConfig": {},
+                "defaultConfigDisable": true,
+                "failStrategy": "FAIL_CLOSE",
+                "matchRules": [
+                    {
+                        "config": {
+                            "attributes": [
+                                {
+                                    "apply_to_log": true,
+                                    "key": "user_id",
+                                    "value": "x-mse-consumer",
+                                    "value_source": "request_header"
+                                }
+                            ]
+                        },
+                        "configDisable": false,
+                        "ingress": [
+                            "walmart-jwt-demo-jwt",
+                            "walmart-jwt-demo-both",
+                            "walmart-jwt-demo-quota",
+                            "walmart-jwt-demo-key"
+                        ]
+                    }
+                ],
+                "phase": "UNSPECIFIED_PHASE",
+                "priority": 900,
+                "url": "oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/ai-statistics@sha256:c8c16f5295e14509710af9ea962ac7ebefe3b7f995bd6fd33885bbe2761c1d56"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"extensions.higress.io/v1alpha1\",\"kind\":\"WasmPlugin\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"walmart-jwt-demo\",\"higress.io/wasm-plugin-name\":\"ai-token-ratelimit\",\"higress.io/wasm-plugin-version\":\"2.0.3\"},\"name\":\"walmart-jwt-demo-ai-token-ratelimit\",\"namespace\":\"higress-system\"},\"spec\":{\"defaultConfig\":{},\"defaultConfigDisable\":true,\"failStrategy\":\"FAIL_CLOSE\",\"matchRules\":[{\"config\":{\"redis\":{\"password\":\"zhHoMXwYu8r3IpWQ5_wEzEFZ3lKF4i0V6-qcKlG2hC4\",\"service_name\":\"walmart-jwt-demo.higress-system.svc.cluster.local\",\"service_port\":6379},\"rejected_code\":429,\"rule_items\":[{\"limit_by_per_header\":\"x-mse-consumer\",\"limit_keys\":[{\"key\":\"*\",\"token_per_minute\":50}]}],\"rule_name\":\"walmart-jwt-demo\"},\"configDisable\":false,\"ingress\":[\"walmart-jwt-demo-jwt\",\"walmart-jwt-demo-both\",\"walmart-jwt-demo-key\"]}],\"phase\":\"UNSPECIFIED_PHASE\",\"priority\":600,\"url\":\"oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/ai-token-ratelimit@sha256:9276a7d4cbd7afef668fd1aaf41212e663fd7fa98661c619398a7f2fb2736679\"}}\n"
+                },
+                "creationTimestamp": "2026-11-15T19:32:08Z",
+                "generation": 2,
+                "labels": {
+                    "app": "walmart-jwt-demo",
+                    "higress.io/wasm-plugin-name": "ai-token-ratelimit",
+                    "higress.io/wasm-plugin-version": "2.0.3"
+                },
+                "name": "walmart-jwt-demo-ai-token-ratelimit",
+                "namespace": "higress-system",
+                "resourceVersion": "2350931",
+                "uid": "8edfc363-e9dc-44a1-bca5-36ad6f05ae29"
+            },
+            "spec": {
+                "defaultConfig": {},
+                "defaultConfigDisable": true,
+                "failStrategy": "FAIL_CLOSE",
+                "matchRules": [
+                    {
+                        "config": {
+                            "redis": {
+                                "password": "zhHoMXwYu8r3IpWQ5_wEzEFZ3lKF4i0V6-qcKlG2hC4",
+                                "service_name": "walmart-jwt-demo.higress-system.svc.cluster.local",
+                                "service_port": 6379
+                            },
+                            "rejected_code": 429,
+                            "rule_items": [
+                                {
+                                    "limit_by_per_header": "x-mse-consumer",
+                                    "limit_keys": [
+                                        {
+                                            "key": "*",
+                                            "token_per_minute": 50
+                                        }
+                                    ]
+                                }
+                            ],
+                            "rule_name": "walmart-jwt-demo"
+                        },
+                        "configDisable": false,
+                        "ingress": [
+                            "walmart-jwt-demo-jwt",
+                            "walmart-jwt-demo-both",
+                            "walmart-jwt-demo-key"
+                        ]
+                    }
+                ],
+                "phase": "UNSPECIFIED_PHASE",
+                "priority": 600,
+                "url": "oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/ai-token-ratelimit@sha256:9276a7d4cbd7afef668fd1aaf41212e663fd7fa98661c619398a7f2fb2736679"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"extensions.higress.io/v1alpha1\",\"kind\":\"WasmPlugin\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"walmart-jwt-demo\",\"higress.io/wasm-plugin-name\":\"jwt-auth\",\"higress.io/wasm-plugin-version\":\"2.0.0\"},\"name\":\"walmart-jwt-demo-jwt-auth\",\"namespace\":\"higress-system\"},\"spec\":{\"defaultConfig\":{\"consumers\":[{\"claims_to_headers\":[{\"claim\":\"sub\",\"header\":\"x-mse-consumer\",\"override\":true},{\"claim\":\"aud\",\"header\":\"x-jwt-aud\",\"override\":true},{\"claim\":\"typ\",\"header\":\"x-jwt-typ\",\"override\":true},{\"claim\":\"scope\",\"header\":\"x-jwt-scope\",\"override\":true},{\"claim\":\"exp\",\"header\":\"x-jwt-exp\",\"override\":true},{\"claim\":\"iat\",\"header\":\"x-jwt-iat\",\"override\":true}],\"clock_skew_seconds\":0,\"from_headers\":[{\"name\":\"x-user-jwt\",\"value_prefix\":\"Bearer \"}],\"issuer\":\"http://127.0.0.1:18880/realms/walmart\",\"jwks\":\"{\\\"keys\\\": [{\\\"kid\\\": \\\"ftp4RFpwzNOtTMjeO4nuqlAzHUSWY_4BF8KS7ERBAdo\\\", \\\"kty\\\": \\\"RSA\\\", \\\"alg\\\": \\\"RSA-OAEP\\\", \\\"use\\\": \\\"enc\\\", \\\"x5c\\\": [\\\"MIICnTCCAYUCBgGh2CcmiTANBgkqhkiG9w0BAQsFADASMRAwDgYDVQQDDAd3YWxtYXJ0MB4XDTI2MTExNDAzNDE0NloXDTM2MTExNDAzNDMyNlowEjEQMA4GA1UEAwwHd2FsbWFydDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALWwaSW1Xc1bkirf6vihKtvWsRx/JIX3SnBa8XZzquLF8a2T2yQuJfs1wIQNiEfKmTef1xVMq8wZYpYLCn7HiIIWjxfGR50KxqX2NPal7tRsIAa3Tx+ah1aQdYwqer3fuJlyXBtjNQeDnY4F2odNLrtu8YMD1UyZ5vGGeVIqYl7DEEP8p6foy8fyb61PcjGeu5LNPIjkN0nJP1AO3N7XaRTzOwkGFlEhsL9spVjM14+BF//5p3/5FoSLW9zI4oeeW+bxxmC5lrfjXaum5G5e9OF1x3+vEN606M8bkOZ7crGI9Ih+47Pb5LNbuqyp8GZm23qHr9pMjKQfTs9UBZEB7H0CAwEAATANBgkqhkiG9w0BAQsFAAOCAQEAfHuc6QlZmPy0VXd4eCSLKoo+++HAnLlVQCfQ2OIEQ540v+RPvCwdkeJAszlV57xhghid/w1MfV3h4wNR+Q0fFXtK+LKVp8Fhca0z5EC/oiaQFY2Xpzxv3oulUYXDejCi1ahdnzL2JfBj3WiACEs7kZggcD71EQg/O1qOr9WJWvxfk9rVeTkI2tgfEzCIhNVVcemjx/OnSwN2pR4RnE0allpamYUIhCEfzBL865H9Y2F8kbfxpjOaezD0fhc3mWWsiI2Eq7Xeyj8naSsChtBIkgiijTQ1gNqM7I0gU3+dYAlnxCN+NZzHzyAoZFtt9VBEsQ4kAS0i29lvh0N3Tv9xqQ==\\\"], \\\"x5t\\\": \\\"yHVyuXL28v9Vj_T5IE4xZeq_WmQ\\\", \\\"x5t#S256\\\": \\\"O0xrnZoLC4M_R6aJfjHgj5T3H4bbOub0JDyBHG2zpXA\\\", \\\"n\\\": \\\"tbBpJbVdzVuSKt_q-KEq29axHH8khfdKcFrxdnOq4sXxrZPbJC4l-zXAhA2IR8qZN5_XFUyrzBlilgsKfseIghaPF8ZHnQrGpfY09qXu1GwgBrdPH5qHVpB1jCp6vd-4mXJcG2M1B4OdjgXah00uu27xgwPVTJnm8YZ5UipiXsMQQ_ynp-jLx_JvrU9yMZ67ks08iOQ3Sck_UA7c3tdpFPM7CQYWUSGwv2ylWMzXj4EX__mnf_kWhItb3Mjih55b5vHGYLmWt-Ndq6bkbl704XXHf68Q3rTozxuQ5ntysYj0iH7js9vks1u6rKnwZmbbeoev2kyMpB9Oz1QFkQHsfQ\\\", \\\"e\\\": \\\"AQAB\\\"}, {\\\"kid\\\": \\\"xuxwcxofIdXcjKecknU2mnOZRRxIoWEA1gv6SdxIm-Q\\\", \\\"kty\\\": \\\"RSA\\\", \\\"alg\\\": \\\"RS256\\\", \\\"use\\\": \\\"sig\\\", \\\"x5c\\\": [\\\"MIICnTCCAYUCBgGh2CclvDANBgkqhkiG9w0BAQsFADASMRAwDgYDVQQDDAd3YWxtYXJ0MB4XDTI2MTExNDAzNDE0NloXDTM2MTExNDAzNDMyNlowEjEQMA4GA1UEAwwHd2FsbWFydDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANyJUSTP7StYaHcf0N5dLxA4SvQ+zHHZRw6nNa7w5kxk5hEE5iBakCSNeSlv+q6bjMzPRI6OKKllGei7TFUxyBlN/C49s4Zn6gNVnVBvWdRsziYwwsWDjsfDx2jRFLyPFiE3YJjpOq4OLNL3FdKtPJHWD5qAp6+Lx++ULjBQO7RXsPplT5NKmPIqR2Q44O4GivjtM3Wzd6Xhmbnof5YZl7UjgAu7ny0NVZnLXGCAHqk2B+aJOrvEPoW5m3XaPz4ImIhm+addIcsj3P7a+AbhD3dXG8Mu86EThGcstJaGMkR7SGZAJR/diMEZkPWLv0qbjWCgIif7mQWto/af+q3zStkCAwEAATANBgkqhkiG9w0BAQsFAAOCAQEAz39gMO1RO7V5IWlAL7rMyNHaerng77/qqwCzVdoDjP0Xpqv1dqYp8K+KPyP8UEzht8FJHhN/J+Zwxu7CchmFm2RjLyk0sXYy/yt3hDjVBsBhoQ4vL0X0TZY6cY+wRwnUuCscMrgwrkYSknj/0OzD1feZF1vMq7QTs99glgx2MhoSgUkNPgE+eyYIGH/OIHZZTQabOMbgCq/1zZ2JVFSah4/ahUkNfhug25KlIB/HbLsVzc1spTXhIA+NnEO6lvyMm6nLS43e/H4WXYh51fjkzjcpT/NKw5hwpxl9yj4yip2vtFPy5OiJ2jQSrjgkQvwCfS5UJqrg/IHGAzKDJCcPNA==\\\"], \\\"x5t\\\": \\\"QxgRQqFEnVYpoNwJToaSRrZMVYM\\\", \\\"x5t#S256\\\": \\\"a8zdWRAOeCLMl_MV9PG-A5BCsq87Pn3wTXS5TbL63qo\\\", \\\"n\\\": \\\"3IlRJM_tK1hodx_Q3l0vEDhK9D7McdlHDqc1rvDmTGTmEQTmIFqQJI15KW_6rpuMzM9Ejo4oqWUZ6LtMVTHIGU38Lj2zhmfqA1WdUG9Z1GzOJjDCxYOOx8PHaNEUvI8WITdgmOk6rg4s0vcV0q08kdYPmoCnr4vH75QuMFA7tFew-mVPk0qY8ipHZDjg7gaK-O0zdbN3peGZueh_lhmXtSOAC7ufLQ1VmctcYIAeqTYH5ok6u8Q-hbmbddo_PgiYiGb5p10hyyPc_tr4BuEPd1cbwy7zoROEZyy0loYyRHtIZkAlH92IwRmQ9Yu_SpuNYKAiJ_uZBa2j9p_6rfNK2Q\\\", \\\"e\\\": \\\"AQAB\\\"}]}\",\"keep_token\":false,\"name\":\"walmart-oidc\"}],\"global_auth\":false},\"defaultConfigDisable\":false,\"failStrategy\":\"FAIL_CLOSE\",\"matchRules\":[{\"config\":{\"allow\":[\"walmart-oidc\"]},\"configDisable\":false,\"ingress\":[\"walmart-jwt-demo-jwt\",\"walmart-jwt-demo-both\",\"walmart-jwt-demo-quota\"]}],\"phase\":\"AUTHN\",\"priority\":300,\"url\":\"oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/jwt-auth@sha256:f080c7b2af4cef01009da5992732e01210a11a4535e2179eccc6f8281832160d\"}}\n"
+                },
+                "creationTimestamp": "2026-11-15T19:32:07Z",
+                "generation": 2,
+                "labels": {
+                    "app": "walmart-jwt-demo",
+                    "higress.io/wasm-plugin-name": "jwt-auth",
+                    "higress.io/wasm-plugin-version": "2.0.0"
+                },
+                "name": "walmart-jwt-demo-jwt-auth",
+                "namespace": "higress-system",
+                "resourceVersion": "2350865",
+                "uid": "a0d66e38-3e73-4d87-b6b9-f9573a8b575e"
+            },
+            "spec": {
+                "defaultConfig": {
+                    "consumers": [
+                        {
+                            "claims_to_headers": [
+                                {
+                                    "claim": "sub",
+                                    "header": "x-mse-consumer",
+                                    "override": true
+                                },
+                                {
+                                    "claim": "aud",
+                                    "header": "x-jwt-aud",
+                                    "override": true
+                                },
+                                {
+                                    "claim": "typ",
+                                    "header": "x-jwt-typ",
+                                    "override": true
+                                },
+                                {
+                                    "claim": "scope",
+                                    "header": "x-jwt-scope",
+                                    "override": true
+                                },
+                                {
+                                    "claim": "exp",
+                                    "header": "x-jwt-exp",
+                                    "override": true
+                                },
+                                {
+                                    "claim": "iat",
+                                    "header": "x-jwt-iat",
+                                    "override": true
+                                }
+                            ],
+                            "clock_skew_seconds": 0,
+                            "from_headers": [
+                                {
+                                    "name": "x-user-jwt",
+                                    "value_prefix": "Bearer "
+                                }
+                            ],
+                            "issuer": "http://127.0.0.1:18880/realms/walmart",
+                            "jwks": "{\"keys\": [{\"kid\": \"ftp4RFpwzNOtTMjeO4nuqlAzHUSWY_4BF8KS7ERBAdo\", \"kty\": \"RSA\", \"alg\": \"RSA-OAEP\", \"use\": \"enc\", \"x5c\": [\"MIICnTCCAYUCBgGh2CcmiTANBgkqhkiG9w0BAQsFADASMRAwDgYDVQQDDAd3YWxtYXJ0MB4XDTI2MTExNDAzNDE0NloXDTM2MTExNDAzNDMyNlowEjEQMA4GA1UEAwwHd2FsbWFydDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALWwaSW1Xc1bkirf6vihKtvWsRx/JIX3SnBa8XZzquLF8a2T2yQuJfs1wIQNiEfKmTef1xVMq8wZYpYLCn7HiIIWjxfGR50KxqX2NPal7tRsIAa3Tx+ah1aQdYwqer3fuJlyXBtjNQeDnY4F2odNLrtu8YMD1UyZ5vGGeVIqYl7DEEP8p6foy8fyb61PcjGeu5LNPIjkN0nJP1AO3N7XaRTzOwkGFlEhsL9spVjM14+BF//5p3/5FoSLW9zI4oeeW+bxxmC5lrfjXaum5G5e9OF1x3+vEN606M8bkOZ7crGI9Ih+47Pb5LNbuqyp8GZm23qHr9pMjKQfTs9UBZEB7H0CAwEAATANBgkqhkiG9w0BAQsFAAOCAQEAfHuc6QlZmPy0VXd4eCSLKoo+++HAnLlVQCfQ2OIEQ540v+RPvCwdkeJAszlV57xhghid/w1MfV3h4wNR+Q0fFXtK+LKVp8Fhca0z5EC/oiaQFY2Xpzxv3oulUYXDejCi1ahdnzL2JfBj3WiACEs7kZggcD71EQg/O1qOr9WJWvxfk9rVeTkI2tgfEzCIhNVVcemjx/OnSwN2pR4RnE0allpamYUIhCEfzBL865H9Y2F8kbfxpjOaezD0fhc3mWWsiI2Eq7Xeyj8naSsChtBIkgiijTQ1gNqM7I0gU3+dYAlnxCN+NZzHzyAoZFtt9VBEsQ4kAS0i29lvh0N3Tv9xqQ==\"], \"x5t\": \"yHVyuXL28v9Vj_T5IE4xZeq_WmQ\", \"x5t#S256\": \"O0xrnZoLC4M_R6aJfjHgj5T3H4bbOub0JDyBHG2zpXA\", \"n\": \"tbBpJbVdzVuSKt_q-KEq29axHH8khfdKcFrxdnOq4sXxrZPbJC4l-zXAhA2IR8qZN5_XFUyrzBlilgsKfseIghaPF8ZHnQrGpfY09qXu1GwgBrdPH5qHVpB1jCp6vd-4mXJcG2M1B4OdjgXah00uu27xgwPVTJnm8YZ5UipiXsMQQ_ynp-jLx_JvrU9yMZ67ks08iOQ3Sck_UA7c3tdpFPM7CQYWUSGwv2ylWMzXj4EX__mnf_kWhItb3Mjih55b5vHGYLmWt-Ndq6bkbl704XXHf68Q3rTozxuQ5ntysYj0iH7js9vks1u6rKnwZmbbeoev2kyMpB9Oz1QFkQHsfQ\", \"e\": \"AQAB\"}, {\"kid\": \"xuxwcxofIdXcjKecknU2mnOZRRxIoWEA1gv6SdxIm-Q\", \"kty\": \"RSA\", \"alg\": \"RS256\", \"use\": \"sig\", \"x5c\": [\"MIICnTCCAYUCBgGh2CclvDANBgkqhkiG9w0BAQsFADASMRAwDgYDVQQDDAd3YWxtYXJ0MB4XDTI2MTExNDAzNDE0NloXDTM2MTExNDAzNDMyNlowEjEQMA4GA1UEAwwHd2FsbWFydDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBANyJUSTP7StYaHcf0N5dLxA4SvQ+zHHZRw6nNa7w5kxk5hEE5iBakCSNeSlv+q6bjMzPRI6OKKllGei7TFUxyBlN/C49s4Zn6gNVnVBvWdRsziYwwsWDjsfDx2jRFLyPFiE3YJjpOq4OLNL3FdKtPJHWD5qAp6+Lx++ULjBQO7RXsPplT5NKmPIqR2Q44O4GivjtM3Wzd6Xhmbnof5YZl7UjgAu7ny0NVZnLXGCAHqk2B+aJOrvEPoW5m3XaPz4ImIhm+addIcsj3P7a+AbhD3dXG8Mu86EThGcstJaGMkR7SGZAJR/diMEZkPWLv0qbjWCgIif7mQWto/af+q3zStkCAwEAATANBgkqhkiG9w0BAQsFAAOCAQEAz39gMO1RO7V5IWlAL7rMyNHaerng77/qqwCzVdoDjP0Xpqv1dqYp8K+KPyP8UEzht8FJHhN/J+Zwxu7CchmFm2RjLyk0sXYy/yt3hDjVBsBhoQ4vL0X0TZY6cY+wRwnUuCscMrgwrkYSknj/0OzD1feZF1vMq7QTs99glgx2MhoSgUkNPgE+eyYIGH/OIHZZTQabOMbgCq/1zZ2JVFSah4/ahUkNfhug25KlIB/HbLsVzc1spTXhIA+NnEO6lvyMm6nLS43e/H4WXYh51fjkzjcpT/NKw5hwpxl9yj4yip2vtFPy5OiJ2jQSrjgkQvwCfS5UJqrg/IHGAzKDJCcPNA==\"], \"x5t\": \"QxgRQqFEnVYpoNwJToaSRrZMVYM\", \"x5t#S256\": \"a8zdWRAOeCLMl_MV9PG-A5BCsq87Pn3wTXS5TbL63qo\", \"n\": \"3IlRJM_tK1hodx_Q3l0vEDhK9D7McdlHDqc1rvDmTGTmEQTmIFqQJI15KW_6rpuMzM9Ejo4oqWUZ6LtMVTHIGU38Lj2zhmfqA1WdUG9Z1GzOJjDCxYOOx8PHaNEUvI8WITdgmOk6rg4s0vcV0q08kdYPmoCnr4vH75QuMFA7tFew-mVPk0qY8ipHZDjg7gaK-O0zdbN3peGZueh_lhmXtSOAC7ufLQ1VmctcYIAeqTYH5ok6u8Q-hbmbddo_PgiYiGb5p10hyyPc_tr4BuEPd1cbwy7zoROEZyy0loYyRHtIZkAlH92IwRmQ9Yu_SpuNYKAiJ_uZBa2j9p_6rfNK2Q\", \"e\": \"AQAB\"}]}",
+                            "keep_token": false,
+                            "name": "walmart-oidc"
+                        }
+                    ],
+                    "global_auth": false
+                },
+                "defaultConfigDisable": false,
+                "failStrategy": "FAIL_CLOSE",
+                "matchRules": [
+                    {
+                        "config": {
+                            "allow": [
+                                "walmart-oidc"
+                            ]
+                        },
+                        "configDisable": false,
+                        "ingress": [
+                            "walmart-jwt-demo-jwt",
+                            "walmart-jwt-demo-both",
+                            "walmart-jwt-demo-quota"
+                        ]
+                    }
+                ],
+                "phase": "AUTHN",
+                "priority": 300,
+                "url": "oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/jwt-auth@sha256:f080c7b2af4cef01009da5992732e01210a11a4535e2179eccc6f8281832160d"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"extensions.higress.io/v1alpha1\",\"kind\":\"WasmPlugin\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"walmart-jwt-demo\",\"higress.io/wasm-plugin-name\":\"key-auth\",\"higress.io/wasm-plugin-version\":\"2.0.0\"},\"name\":\"walmart-jwt-demo-key-auth\",\"namespace\":\"higress-system\"},\"spec\":{\"defaultConfig\":{\"consumers\":[{\"credential\":\"g4ZxgReVvnDhn-VqL-a7hW3gEmaohr-Z9I3u2mcRMAY\",\"name\":\"demo-app\"}],\"global_auth\":false,\"in_header\":true,\"in_query\":false,\"keys\":[\"x-api-key\"]},\"defaultConfigDisable\":false,\"failStrategy\":\"FAIL_CLOSE\",\"matchRules\":[{\"config\":{\"allow\":[\"demo-app\"]},\"configDisable\":false,\"ingress\":[\"walmart-jwt-demo-key\",\"walmart-jwt-demo-both\"]}],\"phase\":\"AUTHN\",\"priority\":310,\"url\":\"oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/key-auth@sha256:c9cddda9b7dc36b8260afd10d12a089556a070dba28b0b17691e18efc0ca545c\"}}\n"
+                },
+                "creationTimestamp": "2026-11-15T19:32:07Z",
+                "generation": 2,
+                "labels": {
+                    "app": "walmart-jwt-demo",
+                    "higress.io/wasm-plugin-name": "key-auth",
+                    "higress.io/wasm-plugin-version": "2.0.0"
+                },
+                "name": "walmart-jwt-demo-key-auth",
+                "namespace": "higress-system",
+                "resourceVersion": "2350864",
+                "uid": "fb21671e-0798-461c-b580-de0c79934dda"
+            },
+            "spec": {
+                "defaultConfig": {
+                    "consumers": [
+                        {
+                            "credential": "g4ZxgReVvnDhn-VqL-a7hW3gEmaohr-Z9I3u2mcRMAY",
+                            "name": "demo-app"
+                        }
+                    ],
+                    "global_auth": false,
+                    "in_header": true,
+                    "in_query": false,
+                    "keys": [
+                        "x-api-key"
+                    ]
+                },
+                "defaultConfigDisable": false,
+                "failStrategy": "FAIL_CLOSE",
+                "matchRules": [
+                    {
+                        "config": {
+                            "allow": [
+                                "demo-app"
+                            ]
+                        },
+                        "configDisable": false,
+                        "ingress": [
+                            "walmart-jwt-demo-key",
+                            "walmart-jwt-demo-both"
+                        ]
+                    }
+                ],
+                "phase": "AUTHN",
+                "priority": 310,
+                "url": "oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/key-auth@sha256:c9cddda9b7dc36b8260afd10d12a089556a070dba28b0b17691e18efc0ca545c"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"extensions.higress.io/v1alpha1\",\"kind\":\"WasmPlugin\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"walmart-jwt-demo\",\"higress.io/wasm-plugin-name\":\"request-validation\",\"higress.io/wasm-plugin-version\":\"2.0.3\"},\"name\":\"walmart-jwt-demo-request-validation\",\"namespace\":\"higress-system\"},\"spec\":{\"defaultConfig\":{},\"defaultConfigDisable\":true,\"failStrategy\":\"FAIL_CLOSE\",\"matchRules\":[{\"config\":{\"header_schema\":{\"properties\":{\"x-jwt-aud\":{\"enum\":[\"walmart-ai\"],\"type\":\"string\"},\"x-jwt-exp\":{\"pattern\":\"^[0-9]+$\",\"type\":\"string\"},\"x-jwt-iat\":{\"pattern\":\"^[0-9]+$\",\"type\":\"string\"},\"x-jwt-scope\":{\"pattern\":\"(^| )ai[.]invoke( |$)\",\"type\":\"string\"},\"x-jwt-typ\":{\"enum\":[\"Bearer\"],\"type\":\"string\"},\"x-mse-consumer\":{\"pattern\":\"^[0-9a-fA-F-]{36}$\",\"type\":\"string\"}},\"required\":[\"x-mse-consumer\",\"x-jwt-aud\",\"x-jwt-typ\",\"x-jwt-scope\",\"x-jwt-exp\",\"x-jwt-iat\"],\"type\":\"object\"},\"rejected_code\":403,\"rejected_msg\":\"Invalid user access token claims\"},\"configDisable\":false,\"ingress\":[\"walmart-jwt-demo-jwt\",\"walmart-jwt-demo-both\",\"walmart-jwt-demo-quota\"]}],\"phase\":\"AUTHN\",\"priority\":220,\"url\":\"oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/request-validation@sha256:efeb7f1786cc699918fca2c4d1ce8fb8bbd6f78b265068d87eb0532731dcd546\"}}\n"
+                },
+                "creationTimestamp": "2026-11-15T19:32:07Z",
+                "generation": 1,
+                "labels": {
+                    "app": "walmart-jwt-demo",
+                    "higress.io/wasm-plugin-name": "request-validation",
+                    "higress.io/wasm-plugin-version": "2.0.3"
+                },
+                "name": "walmart-jwt-demo-request-validation",
+                "namespace": "higress-system",
+                "resourceVersion": "2350782",
+                "uid": "f810a263-f179-4280-9c84-776aa13f7209"
+            },
+            "spec": {
+                "defaultConfig": {},
+                "defaultConfigDisable": true,
+                "failStrategy": "FAIL_CLOSE",
+                "matchRules": [
+                    {
+                        "config": {
+                            "header_schema": {
+                                "properties": {
+                                    "x-jwt-aud": {
+                                        "enum": [
+                                            "walmart-ai"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "x-jwt-exp": {
+                                        "pattern": "^[0-9]+$",
+                                        "type": "string"
+                                    },
+                                    "x-jwt-iat": {
+                                        "pattern": "^[0-9]+$",
+                                        "type": "string"
+                                    },
+                                    "x-jwt-scope": {
+                                        "pattern": "(^| )ai[.]invoke( |$)",
+                                        "type": "string"
+                                    },
+                                    "x-jwt-typ": {
+                                        "enum": [
+                                            "Bearer"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "x-mse-consumer": {
+                                        "pattern": "^[0-9a-fA-F-]{36}$",
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "x-mse-consumer",
+                                    "x-jwt-aud",
+                                    "x-jwt-typ",
+                                    "x-jwt-scope",
+                                    "x-jwt-exp",
+                                    "x-jwt-iat"
+                                ],
+                                "type": "object"
+                            },
+                            "rejected_code": 403,
+                            "rejected_msg": "Invalid user access token claims"
+                        },
+                        "configDisable": false,
+                        "ingress": [
+                            "walmart-jwt-demo-jwt",
+                            "walmart-jwt-demo-both",
+                            "walmart-jwt-demo-quota"
+                        ]
+                    }
+                ],
+                "phase": "AUTHN",
+                "priority": 220,
+                "url": "oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/request-validation@sha256:efeb7f1786cc699918fca2c4d1ce8fb8bbd6f78b265068d87eb0532731dcd546"
+            }
+        },
+        {
+            "apiVersion": "extensions.higress.io/v1alpha1",
+            "kind": "WasmPlugin",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"extensions.higress.io/v1alpha1\",\"kind\":\"WasmPlugin\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"walmart-jwt-demo\",\"higress.io/wasm-plugin-name\":\"transformer\",\"higress.io/wasm-plugin-version\":\"2.0.3\"},\"name\":\"walmart-jwt-demo-transformer\",\"namespace\":\"higress-system\"},\"spec\":{\"defaultConfig\":{},\"defaultConfigDisable\":true,\"failStrategy\":\"FAIL_CLOSE\",\"matchRules\":[{\"config\":{\"reqRules\":[{\"headers\":[{\"key\":\"x-mse-consumer\"},{\"key\":\"x-jwt-aud\"},{\"key\":\"x-jwt-typ\"},{\"key\":\"x-jwt-scope\"},{\"key\":\"x-jwt-exp\"},{\"key\":\"x-jwt-iat\"},{\"key\":\"x-user-id\"}],\"operate\":\"remove\"}],\"reroute\":false},\"configDisable\":false,\"ingress\":[\"walmart-jwt-demo-jwt\",\"walmart-jwt-demo-both\",\"walmart-jwt-demo-quota\",\"walmart-jwt-demo-key\"]}],\"phase\":\"AUTHN\",\"priority\":410,\"url\":\"oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/transformer@sha256:74474c68d29625b537908bfb5ad8a5f200616498a8957ae063ae9987bb540a52\"}}\n"
+                },
+                "creationTimestamp": "2026-11-15T19:32:07Z",
+                "generation": 1,
+                "labels": {
+                    "app": "walmart-jwt-demo",
+                    "higress.io/wasm-plugin-name": "transformer",
+                    "higress.io/wasm-plugin-version": "2.0.3"
+                },
+                "name": "walmart-jwt-demo-transformer",
+                "namespace": "higress-system",
+                "resourceVersion": "2350779",
+                "uid": "19d68d10-1050-4120-8a9c-9f531a858bb1"
+            },
+            "spec": {
+                "defaultConfig": {},
+                "defaultConfigDisable": true,
+                "failStrategy": "FAIL_CLOSE",
+                "matchRules": [
+                    {
+                        "config": {
+                            "reqRules": [
+                                {
+                                    "headers": [
+                                        {
+                                            "key": "x-mse-consumer"
+                                        },
+                                        {
+                                            "key": "x-jwt-aud"
+                                        },
+                                        {
+                                            "key": "x-jwt-typ"
+                                        },
+                                        {
+                                            "key": "x-jwt-scope"
+                                        },
+                                        {
+                                            "key": "x-jwt-exp"
+                                        },
+                                        {
+                                            "key": "x-jwt-iat"
+                                        },
+                                        {
+                                            "key": "x-user-id"
+                                        }
+                                    ],
+                                    "operate": "remove"
+                                }
+                            ],
+                            "reroute": false
+                        },
+                        "configDisable": false,
+                        "ingress": [
+                            "walmart-jwt-demo-jwt",
+                            "walmart-jwt-demo-both",
+                            "walmart-jwt-demo-quota",
+                            "walmart-jwt-demo-key"
+                        ]
+                    }
+                ],
+                "phase": "AUTHN",
+                "priority": 410,
+                "url": "oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/transformer@sha256:74474c68d29625b537908bfb5ad8a5f200616498a8957ae063ae9987bb540a52"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

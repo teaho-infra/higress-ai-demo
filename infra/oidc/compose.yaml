@@ -1,0 +1,20 @@
+name: walmart-oidc
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: [start-dev, --import-realm]
+    env_file: .state/keycloak.env
+    environment:
+      KC_HOSTNAME: http://127.0.0.1:18880
+      KC_HTTP_ENABLED: "true"
+    ports:
+      - "127.0.0.1:18880:8080"
+    volumes:
+      - ./.state/import:/opt/keycloak/data/import:ro
+      - keycloak-data:/opt/keycloak/data
+    networks: [oidc]
+volumes:
+  keycloak-data:
+networks:
+  oidc:
+    name: walmart-oidc
